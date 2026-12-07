@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+  <meta charset="utf-8">
+  
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui">
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="format-detection" content="telephone=no,email=no,adress=no">
+  <!-- Color theme for statusbar -->
+  <meta name="theme-color" content="#000000" />
+  <!-- 强制页面在当前窗口以独立页面显示,防止别人在框架里调用页面 -->
+  <meta http-equiv="window-target" content="_top" />
+  
+  
+  <title>HardFault现场分析速成讲义 | Hexo</title>
+  <meta name="description" content="《HardFault 现场分析速成讲义》总口诀：  HardFault 是总报警器，不是根因。CFSR 分三组：MMFSR 管内存保护，BFSR 管总线，UFSR 管用法。总线错误先看 BFAR 地址；用法错误先反汇编 PC。BFARVALID 是地址有效标志，FORCED 是升级标志，别混。  先记一句话：  CFSR 告诉你”哪类错”，MMFAR&#x2F;BFAR 告诉你”哪个地址错”，栈帧">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HardFault现场分析速成讲义">
+<meta property="og:url" content="http://example.com/2026/12/07/HardFault%E7%8E%B0%E5%9C%BA%E5%88%86%E6%9E%90%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/index.html">
+<meta property="og:site_name" content="个人博客">
+<meta property="og:description" content="《HardFault 现场分析速成讲义》总口诀：  HardFault 是总报警器，不是根因。CFSR 分三组：MMFSR 管内存保护，BFSR 管总线，UFSR 管用法。总线错误先看 BFAR 地址；用法错误先反汇编 PC。BFARVALID 是地址有效标志，FORCED 是升级标志，别混。  先记一句话：  CFSR 告诉你”哪类错”，MMFAR&#x2F;BFAR 告诉你”哪个地址错”，栈帧">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-07T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-07T06:51:47.469Z">
+<meta property="article:author" content="Napat">
+<meta property="article:tag" content="Cortex-M">
+<meta property="article:tag" content="HardFault">
+<meta property="article:tag" content="调试">
+<meta name="twitter:card" content="summary">
+  <!-- Canonical links -->
+  <link rel="canonical" href="http://example.com/2026/12/07/HardFault%E7%8E%B0%E5%9C%BA%E5%88%86%E6%9E%90%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/index.html">
+  
+    <link rel="alternate" href="/atom.xml" title="个人博客" type="application/atom+xml">
+  
+  
+    <link rel="icon" href="/favicon.png" type="image/x-icon">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+  
+  
+  
+<meta name="generator" content="Hexo 6.2.0"></head>
+
+
+<body class="main-center" itemscope itemtype="http://schema.org/WebPage">
+  <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+  <div class="slimContent">
+    <div class="navbar-header">
+      
+      
+      <div class="profile-block text-center">
+        <a id="avatar" href="https://github.com/cofess" target="_blank">
+          <img class="img-circle img-rotate" src="/images/avatar.jpg" width="200" height="200">
+        </a>
+        <h2 id="name" class="hidden-xs hidden-sm">昵称</h2>
+        <h3 id="title" class="hidden-xs hidden-sm hidden-md">Web Developer &amp; Designer</h3>
+        <small id="location" class="text-muted hidden-xs hidden-sm"><i class="icon icon-map-marker"></i> Shenzhen, China</small>
+      </div>
+      
+      <div class="search" id="search-form-wrap">
+
+    <form class="search-form sidebar-form">
+        <div class="input-group">
+            <input type="text" class="search-form-input form-control" placeholder="搜索" />
+            <span class="input-group-btn">
+                <button type="submit" class="search-form-submit btn btn-flat" onclick="return false;"><i class="icon icon-search"></i></button>
+            </span>
+        </div>
+    </form>
+    <div class="ins-search">
+  <div class="ins-search-mask"></div>
+  <div class="ins-search-container">
+    <div class="ins-input-wrapper">
+      <input type="text" class="ins-search-input" placeholder="想要查找什么..." x-webkit-speech />
+      <button type="button" class="close ins-close ins-selectable" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="ins-section-wrapper">
+      <div class="ins-section-container"></div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+      <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+    <nav id="main-navbar" class="collapse navbar-collapse" itemscope itemtype="http://schema.org/SiteNavigationElement" role="navigation">
+      <ul class="nav navbar-nav main-nav ">
+        
+        
+        <li class="menu-item menu-item-home">
+          <a href="/">
+            
+            <i class="icon icon-home-fill"></i>
+            
+            <span class="menu-title">首页</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/">
+            
+            <i class="icon icon-archives-fill"></i>
+            
+            <span class="menu-title">归档</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-categories">
+          <a href="/categories/">
+            
+            <i class="icon icon-folder"></i>
+            
+            <span class="menu-title">分类</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/">
+            
+            <i class="icon icon-tags"></i>
+            
+            <span class="menu-title">标签</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-repository">
+          <a href="/repository/">
+            
+            <i class="icon icon-project"></i>
+            
+            <span class="menu-title">项目</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-books">
+          <a href="/books/">
+            
+            <i class="icon icon-book-fill"></i>
+            
+            <span class="menu-title">书单</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-links">
+          <a href="/links/">
+            
+            <i class="icon icon-friendship"></i>
+            
+            <span class="menu-title">友链</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/">
+            
+            <i class="icon icon-cup-fill"></i>
+            
+            <span class="menu-title">关于</span>
+          </a>
+        </li>
+        
+      </ul>
+      
+	
+    <ul class="social-links">
+    	
+        <li><a href="https://github.com/cofess" target="_blank" title="Github" data-toggle=tooltip data-placement=top><i class="icon icon-github"></i></a></li>
+        
+        <li><a href="http://weibo.com/cofess" target="_blank" title="Weibo" data-toggle=tooltip data-placement=top><i class="icon icon-weibo"></i></a></li>
+        
+        <li><a href="https://twitter.com/iwebued" target="_blank" title="Twitter" data-toggle=tooltip data-placement=top><i class="icon icon-twitter"></i></a></li>
+        
+        <li><a href="https://www.behance.net/cofess" target="_blank" title="Behance" data-toggle=tooltip data-placement=top><i class="icon icon-behance"></i></a></li>
+        
+        <li><a href="/atom.xml" target="_blank" title="Rss" data-toggle=tooltip data-placement=top><i class="icon icon-rss"></i></a></li>
+        
+    </ul>
+
+    </nav>
+  </div>
+</header>
+
+  
+    <aside class="sidebar" itemscope itemtype="http://schema.org/WPSideBar">
+  <div class="slimContent">
+    
+      <div class="widget">
+    <h3 class="widget-title">公告</h3>
+    <div class="widget-body">
+        <div id="board">
+            <div class="content">
+                <p>欢迎交流与分享经验!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget-body">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/C-C/">C/C++</a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Linux/">Linux</a><span class="category-list-count">15</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Qt/">Qt</a><span class="category-list-count">10</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8C%BB%E5%AD%A6%E5%9F%BA%E7%A1%80/">医学基础</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/">博客搭建</a><span class="category-list-count">4</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a><span class="category-list-count">19</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/">开发工具</a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/">网络通信</a><span class="category-list-count">5</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget-body">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI%E6%B2%9F%E9%80%9A/" rel="tag">AI沟通</a><span class="tag-list-count">2</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ARM/" rel="tag">ARM</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Cache/" rel="tag">Cache</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Cortex-M/" rel="tag">Cortex-M</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/C%E8%AF%AD%E8%A8%80/" rel="tag">C语言</a><span class="tag-list-count">6</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/DMA/" rel="tag">DMA</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ESP32-TLS/" rel="tag">ESP32 TLS</a><span class="tag-list-count">8</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/FPU/" rel="tag">FPU</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Flash/" rel="tag">Flash</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/FreeRTOS/" rel="tag">FreeRTOS</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Git/" rel="tag">Git</a><span class="tag-list-count">5</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/HardFault/" rel="tag">HardFault</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a><span class="tag-list-count">3</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/" rel="tag">Linux应用开发</a><span class="tag-list-count">6</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/" rel="tag">Linux驱动开发</a><span class="tag-list-count">9</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/MPU/" rel="tag">MPU</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/MQTT/" rel="tag">MQTT</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Markdown/" rel="tag">Markdown</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Modbus/" rel="tag">Modbus</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/NR-Micro-Shell/" rel="tag">NR Micro Shell</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/PID/" rel="tag">PID</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Qt/" rel="tag">Qt</a><span class="tag-list-count">10</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/RS485/" rel="tag">RS485</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/RTOS/" rel="tag">RTOS</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AD%E6%96%AD/" rel="tag">中断</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1/" rel="tag">串口通信</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5/" rel="tag">事实核查</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" rel="tag">单片机</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%AE%9E%E6%97%B6%E7%B3%BB%E7%BB%9F/" rel="tag">实时系统</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F/" rel="tag">嵌入式系统</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/" rel="tag">底层原理</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E5%8D%81%E4%BA%8C%E5%AF%BC%E8%81%94-%E5%AF%BC%E8%81%94%E8%AE%A1%E7%AE%97/" rel="tag">心电图 ECG 十二导联 导联计算</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E8%82%A2%E4%BD%93%E5%AF%BC%E8%81%94/" rel="tag">心电图 ECG 肢体导联</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" rel="tag">性能优化</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%80%BB%E7%BA%BF/" rel="tag">总线</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/" rel="tag">提示词工程</a><span class="tag-list-count">2</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" rel="tag">数据结构</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%B1%87%E7%BC%96/" rel="tag">汇编</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/" rel="tag">网络通信</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%B0%83%E8%AF%95/" rel="tag">调试</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90/" rel="tag">需求分析</a><span class="tag-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget-body tagcloud">
+      <a href="/tags/AI%E6%B2%9F%E9%80%9A/" style="font-size: 13.14px;">AI沟通</a> <a href="/tags/ARM/" style="font-size: 13px;">ARM</a> <a href="/tags/Cache/" style="font-size: 13px;">Cache</a> <a href="/tags/Cortex-M/" style="font-size: 13px;">Cortex-M</a> <a href="/tags/C%E8%AF%AD%E8%A8%80/" style="font-size: 13.57px;">C语言</a> <a href="/tags/DMA/" style="font-size: 13px;">DMA</a> <a href="/tags/ESP32-TLS/" style="font-size: 13.71px;">ESP32 TLS</a> <a href="/tags/FPU/" style="font-size: 13px;">FPU</a> <a href="/tags/Flash/" style="font-size: 13px;">Flash</a> <a href="/tags/FreeRTOS/" style="font-size: 13px;">FreeRTOS</a> <a href="/tags/Git/" style="font-size: 13.43px;">Git</a> <a href="/tags/HardFault/" style="font-size: 13px;">HardFault</a> <a href="/tags/Hexo/" style="font-size: 13.29px;">Hexo</a> <a href="/tags/Linux%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/" style="font-size: 13.57px;">Linux应用开发</a> <a href="/tags/Linux%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/" style="font-size: 13.86px;">Linux驱动开发</a> <a href="/tags/MPU/" style="font-size: 13px;">MPU</a> <a href="/tags/MQTT/" style="font-size: 13px;">MQTT</a> <a href="/tags/Markdown/" style="font-size: 13px;">Markdown</a> <a href="/tags/Modbus/" style="font-size: 13px;">Modbus</a> <a href="/tags/NR-Micro-Shell/" style="font-size: 13px;">NR Micro Shell</a> <a href="/tags/PID/" style="font-size: 13px;">PID</a> <a href="/tags/Qt/" style="font-size: 14px;">Qt</a> <a href="/tags/RS485/" style="font-size: 13px;">RS485</a> <a href="/tags/RTOS/" style="font-size: 13px;">RTOS</a> <a href="/tags/%E4%B8%AD%E6%96%AD/" style="font-size: 13px;">中断</a> <a href="/tags/%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1/" style="font-size: 13px;">串口通信</a> <a href="/tags/%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5/" style="font-size: 13px;">事实核查</a> <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" style="font-size: 13px;">单片机</a> <a href="/tags/%E5%AE%9E%E6%97%B6%E7%B3%BB%E7%BB%9F/" style="font-size: 13px;">实时系统</a> <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" style="font-size: 13px;">嵌入式</a> <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F/" style="font-size: 13px;">嵌入式系统</a> <a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/" style="font-size: 13px;">底层原理</a> <a href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E5%8D%81%E4%BA%8C%E5%AF%BC%E8%81%94-%E5%AF%BC%E8%81%94%E8%AE%A1%E7%AE%97/" style="font-size: 13px;">心电图 ECG 十二导联 导联计算</a> <a href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E8%82%A2%E4%BD%93%E5%AF%BC%E8%81%94/" style="font-size: 13px;">心电图 ECG 肢体导联</a> <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" style="font-size: 13px;">性能优化</a> <a href="/tags/%E6%80%BB%E7%BA%BF/" style="font-size: 13px;">总线</a> <a href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/" style="font-size: 13.14px;">提示词工程</a> <a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" style="font-size: 13px;">数据结构</a> <a href="/tags/%E6%B1%87%E7%BC%96/" style="font-size: 13px;">汇编</a> <a href="/tags/%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/" style="font-size: 13px;">网络通信</a> <a href="/tags/%E8%B0%83%E8%AF%95/" style="font-size: 13px;">调试</a> <a href="/tags/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90/" style="font-size: 13px;">需求分析</a>
+    </div>
+  </div>
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget-body">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a><span class="archive-list-count">6</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/09/">九月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/05/">五月 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/03/">三月 2025</a><span class="archive-list-count">12</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/12/">十二月 2024</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/12/">十二月 2023</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/10/">十月 2023</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/09/">九月 2023</a><span class="archive-list-count">13</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/01/">一月 2023</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/12/">十二月 2022</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/11/">十一月 2022</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/10/">十月 2022</a><span class="archive-list-count">8</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/09/">九月 2022</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/08/">八月 2022</a><span class="archive-list-count">5</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget-body">
+      <ul class="recent-post-list list-unstyled no-thumbnail">
+        
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6%E5%AD%A6%E4%B9%A0%E6%89%8B%E5%86%8C/" class="title">嵌入式系统底层原理与运行机制学习手册</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T04:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/ARM%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4%E5%8F%82%E6%95%B0%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%A7%84%E5%88%99%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/" class="title">ARM汇编指令参数与使用规则速成讲义</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T03:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/HardFault%E7%8E%B0%E5%9C%BA%E5%88%86%E6%9E%90%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/" class="title">HardFault现场分析速成讲义</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T02:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/%E5%AD%98%E5%82%A8%E4%B8%8E%E6%80%BB%E7%BA%BF%E8%BF%9B%E9%98%B6%E8%AE%B2%E4%B9%89/" class="title">存储与总线进阶讲义</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T01:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/%E5%B9%B6%E5%8F%91%E4%B8%8E%E5%AE%9E%E6%97%B6%E8%BF%9B%E9%98%B6%E8%AE%B2%E4%B9%89/" class="title">并发与实时进阶讲义</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T00:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+      </ul>
+    </div>
+  </div>
+  
+
+    
+  </div>
+</aside>
+
+  
+  
+<main class="main" role="main">
+  <div class="content">
+  <article id="post-HardFault现场分析速成讲义" class="article article-type-post" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div class="article-header">
+      
+        
+  
+    <h1 class="article-title" itemprop="name">
+      HardFault现场分析速成讲义
+    </h1>
+  
+
+      
+      <div class="article-meta">
+        <span class="article-date">
+    <i class="icon icon-calendar-check"></i>
+	<a href="/2026/12/07/HardFault%E7%8E%B0%E5%9C%BA%E5%88%86%E6%9E%90%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/" class="article-date">
+	  <time datetime="2026-12-07T02:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+	</a>
+</span>
+        
+  <span class="article-category">
+    <i class="icon icon-folder"></i>
+    <a class="article-category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+  </span>
+
+        
+  <span class="article-tag">
+    <i class="icon icon-tags"></i>
+	<a class="article-tag-link-link" href="/tags/Cortex-M/" rel="tag">Cortex-M</a>, <a class="article-tag-link-link" href="/tags/HardFault/" rel="tag">HardFault</a>, <a class="article-tag-link-link" href="/tags/%E8%B0%83%E8%AF%95/" rel="tag">调试</a>
+  </span>
+
+
+        
+
+        <span class="post-comment"><i class="icon icon-comment"></i> <a href="/2026/12/07/HardFault%E7%8E%B0%E5%9C%BA%E5%88%86%E6%9E%90%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/#comments" class="article-comment-link">评论</a></span>
+        
+      </div>
+    </div>
+    <div class="article-entry marked-body" itemprop="articleBody">
+      
+        <h1 id="《HardFault-现场分析速成讲义》"><a href="#《HardFault-现场分析速成讲义》" class="headerlink" title="《HardFault 现场分析速成讲义》"></a>《HardFault 现场分析速成讲义》</h1><p><strong>总口诀</strong>：</p>
+<blockquote>
+<p>HardFault 是总报警器，不是根因。<br>CFSR 分三组：MMFSR 管内存保护，BFSR 管总线，UFSR 管用法。<br>总线错误先看 BFAR 地址；用法错误先反汇编 PC。<br>BFARVALID 是地址有效标志，FORCED 是升级标志，别混。</p>
+</blockquote>
+<p><strong>先记一句话</strong>：</p>
+<blockquote>
+<p>CFSR 告诉你”哪类错”，MMFAR&#x2F;BFAR 告诉你”哪个地址错”，栈帧和 CoreDump 告诉你”谁调来的”；优化等级会改变现场长相。</p>
+</blockquote>
+<hr>
+<h2 id="一、生活画面：HardFault-是总报警器"><a href="#一、生活画面：HardFault-是总报警器" class="headerlink" title="一、生活画面：HardFault 是总报警器"></a>一、生活画面：HardFault 是总报警器</h2><p>工厂总报警器响了，你不能说”根因是报警器”。你要看分面板：</p>
+<ul>
+<li>是非法访问？→ MemManage&#x2F;BusFault 相关位</li>
+<li>是取指错？→ IBUSERR</li>
+<li>是栈错？→ MSTKERR&#x2F;STKERR</li>
+<li>是未定义指令？→ UNDEFINSTR</li>
+<li>是除零？→ DIVBYZERO</li>
+<li>是地址错？→ BFAR&#x2F;MMFAR 看门牌号</li>
+</ul>
+<p>HardFault 只是”总报警”。分报警面板就是 CFSR&#x2F;HFSR，监控地址就是 MMFAR&#x2F;BFAR。</p>
+<hr>
+<h2 id="二、四个寄存器先认位置"><a href="#二、四个寄存器先认位置" class="headerlink" title="二、四个寄存器先认位置"></a>二、四个寄存器先认位置</h2><p>Cortex-M 里你要会读：</p>
+<table>
+<thead>
+<tr>
+<th>寄存器</th>
+<th>地址</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CFSR</td>
+<td>0xE000ED28</td>
+<td>可配置故障状态，分 MMFSR&#x2F;BFSR&#x2F;UFSR</td>
+</tr>
+<tr>
+<td>HFSR</td>
+<td>0xE000ED2C</td>
+<td>HardFault 状态</td>
+</tr>
+<tr>
+<td>MMFAR</td>
+<td>0xE000ED34</td>
+<td>MemManage 故障地址</td>
+</tr>
+<tr>
+<td>BFAR</td>
+<td>0xE000ED38</td>
+<td>BusFault 故障地址</td>
+</tr>
+</tbody></table>
+<p>CFSR 是 32 位，里面装了三组：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">CFSR[7:0]   = MMFSR   MemManage 故障</span><br><span class="line">CFSR[15:8]  = BFSR    BusFault 故障</span><br><span class="line">CFSR[31:16] = UFSR    UsageFault 故障</span><br></pre></td></tr></table></figure>
+
+<p>所以你读到一个 CFSR 值，先拆成三块，不要一锅看。</p>
+<hr>
+<h2 id="三、CFSR-三组逐位记"><a href="#三、CFSR-三组逐位记" class="headerlink" title="三、CFSR 三组逐位记"></a>三、CFSR 三组逐位记</h2><h3 id="1-MMFSR：MemManage-故障"><a href="#1-MMFSR：MemManage-故障" class="headerlink" title="1. MMFSR：MemManage 故障"></a>1. MMFSR：MemManage 故障</h3><table>
+<thead>
+<tr>
+<th>位</th>
+<th>名称</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bit0</td>
+<td>IACCVIOL</td>
+<td>取指违例，PC 跳到不能执行的地方</td>
+</tr>
+<tr>
+<td>bit1</td>
+<td>DACCVIOL</td>
+<td>数据访问违例，读写不允许的区域</td>
+</tr>
+<tr>
+<td>bit3</td>
+<td>MUNSTKERR</td>
+<td>异常返回出栈时出错</td>
+</tr>
+<tr>
+<td>bit4</td>
+<td>MSTKERR</td>
+<td>异常入栈时出错</td>
+</tr>
+<tr>
+<td>bit5</td>
+<td>MLSPERR</td>
+<td>懒保存 FPU 时出错</td>
+</tr>
+<tr>
+<td>bit7</td>
+<td>MMARVALID</td>
+<td>MMFAR 里的地址有效</td>
+</tr>
+</tbody></table>
+<p><strong>关键</strong>：只有 MMARVALID&#x3D;1，MMFAR 才可信。</p>
+<h3 id="2-BFSR：BusFault-故障"><a href="#2-BFSR：BusFault-故障" class="headerlink" title="2. BFSR：BusFault 故障"></a>2. BFSR：BusFault 故障</h3><table>
+<thead>
+<tr>
+<th>位</th>
+<th>名称</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bit8</td>
+<td>IBUSERR</td>
+<td>取指总线错，PC 飞到非代码区</td>
+</tr>
+<tr>
+<td>bit9</td>
+<td>PRECISERR</td>
+<td>精确总线错，BFAR 通常可信</td>
+</tr>
+<tr>
+<td>bit10</td>
+<td>IMPRECISERR</td>
+<td>非精确总线错，BFAR 不可信</td>
+</tr>
+<tr>
+<td>bit11</td>
+<td>UNSTKERR</td>
+<td>出栈总线错</td>
+</tr>
+<tr>
+<td>bit12</td>
+<td>STKERR</td>
+<td>入栈总线错</td>
+</tr>
+<tr>
+<td>bit13</td>
+<td>LSPERR</td>
+<td>懒保存 FPU 总线错</td>
+</tr>
+<tr>
+<td>bit15</td>
+<td>BFARVALID</td>
+<td>BFAR 里的地址有效</td>
+</tr>
+</tbody></table>
+<p><strong>关键</strong>：PRECISERR + BFARVALID&#x3D;1，去查 BFAR 地址；IMPRECISERR 别死盯 BFAR。</p>
+<h3 id="3-UFSR：UsageFault-故障"><a href="#3-UFSR：UsageFault-故障" class="headerlink" title="3. UFSR：UsageFault 故障"></a>3. UFSR：UsageFault 故障</h3><table>
+<thead>
+<tr>
+<th>位</th>
+<th>名称</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bit16</td>
+<td>UNDEFINSTR</td>
+<td>未定义指令，PC 指向数据或坏指令</td>
+</tr>
+<tr>
+<td>bit17</td>
+<td>INVSTATE</td>
+<td>非法状态，常见 Thumb 位不对</td>
+</tr>
+<tr>
+<td>bit18</td>
+<td>INVPC</td>
+<td>非法 PC，异常返回地址坏</td>
+</tr>
+<tr>
+<td>bit19</td>
+<td>NOCP</td>
+<td>无协处理器，用了没开的 FPU&#x2F;DSP</td>
+</tr>
+<tr>
+<td>bit20</td>
+<td>STKOF</td>
+<td>栈溢出</td>
+</tr>
+<tr>
+<td>bit24</td>
+<td>UNALIGNED</td>
+<td>非对齐访问</td>
+</tr>
+<tr>
+<td>bit25</td>
+<td>DIVBYZERO</td>
+<td>除零</td>
+</tr>
+</tbody></table>
+<p><strong>关键</strong>：UNDEFINSTR 先反汇编 PC；UNALIGNED 查结构体打包和指针强转；DIVBYZERO 查除数来源。</p>
+<hr>
+<h2 id="四、HFSR：为什么升级成-HardFault"><a href="#四、HFSR：为什么升级成-HardFault" class="headerlink" title="四、HFSR：为什么升级成 HardFault"></a>四、HFSR：为什么升级成 HardFault</h2><table>
+<thead>
+<tr>
+<th>位</th>
+<th>名称</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>bit1</td>
+<td>VECTTBL</td>
+<td>向量表读错误</td>
+</tr>
+<tr>
+<td>bit30</td>
+<td>FORCED</td>
+<td>被其他故障升级上来</td>
+</tr>
+<tr>
+<td>bit31</td>
+<td>DEBUGEVT</td>
+<td>调试事件</td>
+</tr>
+</tbody></table>
+<p>看到 FORCED&#x3D;1，说明根因不在 HardFault 本身，要回 CFSR 看是 MemManage、BusFault 还是 UsageFault 升级上来的。</p>
+<hr>
+<h2 id="五、BFARVALID-和-FORCED-别混"><a href="#五、BFARVALID-和-FORCED-别混" class="headerlink" title="五、BFARVALID 和 FORCED 别混"></a>五、BFARVALID 和 FORCED 别混</h2><table>
+<thead>
+<tr>
+<th>位</th>
+<th>在哪个寄存器</th>
+<th>管什么</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BFARVALID</td>
+<td>CFSR.BFSR bit15</td>
+<td>地址有效标志</td>
+<td>“BFAR 里的地址能信吗？”</td>
+</tr>
+<tr>
+<td>FORCED</td>
+<td>HFSR bit30</td>
+<td>升级标志</td>
+<td>“HardFault 是别的故障升上来的吗？”</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>BFARVALID 不是 Force 开关</strong>，它是状态位。</li>
+<li><strong>FORCED 不是地址有效标志</strong>，它是升级记录。</li>
+</ul>
+<hr>
+<h2 id="六、MMFAR-x2F-BFAR-什么时候能信"><a href="#六、MMFAR-x2F-BFAR-什么时候能信" class="headerlink" title="六、MMFAR&#x2F;BFAR 什么时候能信"></a>六、MMFAR&#x2F;BFAR 什么时候能信</h2><p>这是进阶必须钉死的：</p>
+<ul>
+<li><strong>MMFAR 可信条件</strong>：MMARVALID&#x3D;1。</li>
+<li><strong>BFAR 可信条件</strong>：BFARVALID&#x3D;1，且通常是 PRECISERR。</li>
+<li><strong>IMPRECISERR 时 BFAR 可能不可信</strong>。因为写缓冲导致错误延迟报告，地址已经对不上。</li>
+</ul>
+<p>一句话：</p>
+<blockquote>
+<p>先看 VALID 位，再看地址；没有 VALID，地址只能当线索，不能当结论。</p>
+</blockquote>
+<hr>
+<h2 id="七、异常入栈-8-个字：现场地基"><a href="#七、异常入栈-8-个字：现场地基" class="headerlink" title="七、异常入栈 8 个字：现场地基"></a>七、异常入栈 8 个字：现场地基</h2><p>Cortex-M 异常入栈时，硬件自动压 8 个字，从低地址到高地址：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">R0, R1, R2, R3, R12, LR, PC, xPSR</span><br></pre></td></tr></table></figure>
+
+<p>按 SP 偏移取：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">SP + 0x00 : R0</span><br><span class="line">SP + 0x04 : R1</span><br><span class="line">SP + 0x08 : R2</span><br><span class="line">SP + 0x0C : R3</span><br><span class="line">SP + 0x10 : R12</span><br><span class="line">SP + 0x14 : LR</span><br><span class="line">SP + 0x18 : PC</span><br><span class="line">SP + 0x1C : xPSR</span><br></pre></td></tr></table></figure>
+
+<p><strong>注意</strong>：</p>
+<ul>
+<li>SP 不在栈帧 8 个字里，SP 是找栈帧的指针。</li>
+<li>LR 在前，PC 在后。</li>
+<li>当前 SP 是 MSP 还是 PSP？看 EXC_RETURN 的 bit2。</li>
+<li>如果开了 FPU 懒保存，还可能多一块 FPU 上下文。</li>
+<li>同步故障时，栈帧里的 PC 通常指向出问题的那条指令附近；非精确总线错时可能指向后面。所以 PC 要和 CFSR 一起看，不要单看。</li>
+</ul>
+<hr>
+<h2 id="八、两条排查路径，千万别交叉"><a href="#八、两条排查路径，千万别交叉" class="headerlink" title="八、两条排查路径，千万别交叉"></a>八、两条排查路径，千万别交叉</h2><p><strong>路径 A：总线错误</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">BFSR 置位</span><br><span class="line">    → 看 PRECISERR 还是 IMPRECISERR</span><br><span class="line">    → PRECISERR + BFARVALID=1：先查 BFAR 地址</span><br><span class="line">    → IMPRECISERR：BFAR 不可信，查写缓冲、DSB/ISB、外设时序</span><br><span class="line">    → 再反汇编栈帧 PC，看哪条指令访问了这个地址</span><br><span class="line">    → 再看 LR，判断调用链</span><br></pre></td></tr></table></figure>
+
+<p><strong>路径 B：用法错误</strong></p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">UFSR 置位</span><br><span class="line">    → UNDEFINSTR：直接反汇编栈帧 PC，看 CPU 取到了什么</span><br><span class="line">    → UNALIGNED：查访问地址对齐、结构体打包、指针强转</span><br><span class="line">    → DIVBYZERO：查除法指令现场、除数来源</span><br><span class="line">    → 再看 LR，判断调用链</span><br></pre></td></tr></table></figure>
+
+<p>一句话：<strong>总线错误先看地址，用法错误先看指令。</strong></p>
+<hr>
+<h2 id="九、BFAR、PC、LR-分工"><a href="#九、BFAR、PC、LR-分工" class="headerlink" title="九、BFAR、PC、LR 分工"></a>九、BFAR、PC、LR 分工</h2><table>
+<thead>
+<tr>
+<th>寄存器</th>
+<th>回答的问题</th>
+<th>人话</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>BFAR</td>
+<td>哪个地址出事？</td>
+<td>“哪间房子着火了？”</td>
+</tr>
+<tr>
+<td>PC</td>
+<td>哪条指令访问了它？</td>
+<td>“谁点的火？用的什么工具？”</td>
+</tr>
+<tr>
+<td>LR</td>
+<td>从哪个函数调来的？</td>
+<td>“谁派他来的？”</td>
+</tr>
+</tbody></table>
+<p><strong>BFAR 找地址，PC 找指令，LR 找调用者。</strong></p>
+<ul>
+<li>总线错误：先 BFAR，再 PC，再 LR。</li>
+<li>用法错误：先 PC，再 LR，BFAR 不是这条线。</li>
+</ul>
+<hr>
+<h2 id="十、故障特征对照表"><a href="#十、故障特征对照表" class="headerlink" title="十、故障特征对照表"></a>十、故障特征对照表</h2><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>关键位</th>
+<th>现场特征</th>
+<th>先查什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>非法数据访问</td>
+<td>DACCVIOL 或 PRECISERR+BFARVALID</td>
+<td>地址非法或权限不对</td>
+<td>BFAR、指针来源、MPU</td>
+</tr>
+<tr>
+<td>取指总线错</td>
+<td>IBUSERR</td>
+<td>PC 飞到非代码区</td>
+<td>栈帧 PC、LR、函数指针</td>
+</tr>
+<tr>
+<td>栈错误</td>
+<td>MSTKERR&#x2F;STKERR&#x2F;STKOF</td>
+<td>入栈&#x2F;出栈地址坏</td>
+<td>SP、栈溢出、栈边界</td>
+</tr>
+<tr>
+<td>非精确总线错</td>
+<td>IMPRECISERR</td>
+<td>BFAR 不可信</td>
+<td>写缓冲、DSB&#x2F;ISB、外设时序</td>
+</tr>
+<tr>
+<td>未定义指令</td>
+<td>UNDEFINSTR</td>
+<td>PC 指向数据或坏指令</td>
+<td>反汇编 PC、跳转表</td>
+</tr>
+<tr>
+<td>非对齐</td>
+<td>UNALIGNED</td>
+<td>访问地址不对齐</td>
+<td>结构体打包、指针转换</td>
+</tr>
+<tr>
+<td>除零</td>
+<td>DIVBYZERO</td>
+<td>除法指令现场</td>
+<td>除数来源</td>
+</tr>
+<tr>
+<td>协处理器未开</td>
+<td>NOCP</td>
+<td>用了 FPU&#x2F;DSP 但没使能</td>
+<td>CPACR、启动配置</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="十一、CoreDump-分析：离线还原现场"><a href="#十一、CoreDump-分析：离线还原现场" class="headerlink" title="十一、CoreDump 分析：离线还原现场"></a>十一、CoreDump 分析：离线还原现场</h2><p>CoreDump 至少要有：</p>
+<ul>
+<li>通用寄存器 R0-R15</li>
+<li>xPSR</li>
+<li>CFSR&#x2F;HFSR&#x2F;MMFAR&#x2F;BFAR</li>
+<li>当前 SP 和栈内存一段</li>
+<li>出错时的 EXC_RETURN</li>
+</ul>
+<p><strong>分析顺序</strong>：</p>
+<ol>
+<li>看 CFSR 分类。</li>
+<li>看 BFAR&#x2F;MMFAR 是否有效。</li>
+<li>看栈帧里的 PC 反汇编。</li>
+<li>看 LR 属于哪个函数。</li>
+<li>看 SP 是否越界。</li>
+<li>回源码找对应行，提假设，做验证。</li>
+</ol>
+<p>CoreDump 的价值：<strong>现场不丢，可以离线反复看。</strong> 一进 HardFault 就重启，现场就没了。</p>
+<hr>
+<h2 id="十二、优化等级对现场的影响"><a href="#十二、优化等级对现场的影响" class="headerlink" title="十二、优化等级对现场的影响"></a>十二、优化等级对现场的影响</h2><ul>
+<li><strong>-O0</strong>：栈帧完整，变量在栈上，断点准，但慢。</li>
+<li><strong>-O2</strong>：内联、重排、变量进寄存器、代码删除，断点漂移，变量”消失”，现场和源码对不上。</li>
+</ul>
+<p><strong>对策</strong>：</p>
+<ul>
+<li>关键变量加 volatile。</li>
+<li>先看反汇编，不要只看 C。</li>
+<li>保留优化后的 ELF 和 Map。</li>
+<li>用 -O0&#x2F;-O2 对比复现。</li>
+<li>不要拿优化后的 PC 硬套源码行号，先反汇编确认。</li>
+</ul>
+<p>一句话：<strong>优化等级会改变现场长相，但不会改变故障分类。先靠 CFSR 分类，再靠反汇编定位。</strong></p>
+<hr>
+<h2 id="十三、必须掰正的六个误区"><a href="#十三、必须掰正的六个误区" class="headerlink" title="十三、必须掰正的六个误区"></a>十三、必须掰正的六个误区</h2><p><strong>误区 1：把 BFARVALID 当成 Force 开关。</strong></p>
+<p>错。BFARVALID 是地址有效标志；Force 是 HFSR.FORCED。</p>
+<p><strong>误区 2：IMPRECISERR 时硬信 BFAR。</strong></p>
+<p>错。非精确总线错，BFAR 可能已经对不上真正出事的地址。</p>
+<p><strong>误区 3：UNDEFINSTR 时先去查 BFARVALID。</strong></p>
+<p>错。UNDEFINSTR 在 UFSR，属于用法错误，先反汇编栈帧 PC。</p>
+<p><strong>误区 4：PRECISERR + BFARVALID&#x3D;1 先看 PC。</strong></p>
+<p>错。第一优先看 BFAR 地址，再用 PC 找指令。</p>
+<p><strong>误区 5：异常入栈顺序记成 …PC, LR…</strong></p>
+<p>错。顺序是 R0,R1,R2,R3,R12,LR,PC,xPSR，LR 在前，PC 在后。</p>
+<p><strong>误区 6：一进 HardFault 就重启。</strong></p>
+<p>错。先保现场：CFSR&#x2F;HFSR&#x2F;MMFAR&#x2F;BFAR、栈帧 PC&#x2F;LR&#x2F;SP。现场丢了，只能猜。</p>
+<hr>
+<h2 id="十四、这一讲过关标准"><a href="#十四、这一讲过关标准" class="headerlink" title="十四、这一讲过关标准"></a>十四、这一讲过关标准</h2><p>你要能：</p>
+<ul>
+<li>说出 CFSR 三组：MMFSR、BFSR、UFSR。</li>
+<li>看到 PRECISERR + BFARVALID，知道去查 BFAR。</li>
+<li>看到 IMPRECISERR，知道 BFAR 不可信。</li>
+<li>看到 FORCED，知道回 CFSR 找根因。</li>
+<li>能从栈帧取 PC&#x2F;LR&#x2F;SP，并反汇编 PC。</li>
+<li>能说出优化等级会怎么影响现场。</li>
+<li>能分清 BFARVALID（地址有效标志）和 FORCED（升级标志）。</li>
+</ul>
+<hr>
+<h2 id="十五、HardFault-现场填表模板"><a href="#十五、HardFault-现场填表模板" class="headerlink" title="十五、HardFault 现场填表模板"></a>十五、HardFault 现场填表模板</h2><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>现象</td>
+<td>什么时候崩、是否偶发</td>
+</tr>
+<tr>
+<td>CFSR</td>
+<td>值、拆成 MMFSR&#x2F;BFSR&#x2F;UFSR</td>
+</tr>
+<tr>
+<td>HFSR</td>
+<td>是否 FORCED&#x2F;VECTTBL</td>
+</tr>
+<tr>
+<td>MMFAR&#x2F;BFAR</td>
+<td>值、VALID 位是否置位</td>
+</tr>
+<tr>
+<td>栈帧 PC</td>
+<td>出错指令地址</td>
+</tr>
+<tr>
+<td>栈帧 LR</td>
+<td>从哪个函数调来</td>
+</tr>
+<tr>
+<td>SP</td>
+<td>MSP&#x2F;PSP、是否越界</td>
+</tr>
+<tr>
+<td>反汇编</td>
+<td>PC 对应哪条指令、访问哪个地址</td>
+</tr>
+<tr>
+<td>根因</td>
+<td>空指针&#x2F;越界&#x2F;非对齐&#x2F;栈溢出&#x2F;优化</td>
+</tr>
+<tr>
+<td>验证</td>
+<td>改了什么、结果如何</td>
+</tr>
+</tbody></table>
+<p><strong>注意</strong>：数据不够时写”判断不了”是专业，不是不会。BFAR 只告诉你哪个地址疼，”为什么疼”要靠 PC 反汇编、栈帧寄存器、Map 和 MPU 配置一起回答。</p>
+<hr>
+<h2 id="最后三句话"><a href="#最后三句话" class="headerlink" title="最后三句话"></a>最后三句话</h2><ol>
+<li>HardFault 是总报警器，CFSR 才是分报警面板。</li>
+<li>总线错误先看 BFAR 地址，用法错误先反汇编 PC。</li>
+<li>BFAR 找地址，PC 找指令，LR 找函数；数据不够时，说”判断不了”是专业。</li>
+</ol>
+<hr>
+<p>这份讲义你先拿它对照现场。下一讲我们进存储与总线进阶：Cache 写策略、clean&#x2F;invalidate、内存屏障、MPU、DMA 描述符、总线仲裁。</p>
+
+      
+    </div>
+    <div class="article-footer">
+      <blockquote class="mt-2x">
+  <ul class="post-copyright list-unstyled">
+    
+    <li class="post-copyright-link hidden-xs">
+      <strong>本文链接：</strong>
+      <a href="http://example.com/2026/12/07/HardFault%E7%8E%B0%E5%9C%BA%E5%88%86%E6%9E%90%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/" title="HardFault现场分析速成讲义" target="_blank" rel="external">http://example.com/2026/12/07/HardFault现场分析速成讲义/</a>
+    </li>
+    
+    <li class="post-copyright-license">
+      <strong>版权声明： </strong> 本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="external">CC BY 4.0 CN协议</a> 许可协议。转载请注明出处！
+    </li>
+  </ul>
+</blockquote>
+
+
+<div class="panel panel-default panel-badger">
+  <div class="panel-body">
+    <figure class="media">
+      <div class="media-left">
+        <a href="https://github.com/cofess" target="_blank" class="img-burn thumb-sm visible-lg">
+          <img src="/images/avatar.jpg" class="img-rounded w-full" alt="">
+        </a>
+      </div>
+      <div class="media-body">
+        <h3 class="media-heading"><a href="https://github.com/cofess" target="_blank"><span class="text-dark">昵称</span><small class="ml-1x">Web Developer &amp; Designer</small></a></h3>
+        <div>个人简介。</div>
+      </div>
+    </figure>
+  </div>
+</div>
+
+
+    </div>
+  </article>
+  
+    
+  <section id="comments">
+  	
+      <div id="vcomments"></div>
+    
+  </section>
+
+
+  
+</div>
+
+  <nav class="bar bar-footer clearfix" data-stick-bottom>
+  <div class="bar-inner">
+  
+  <ul class="pager pull-left">
+    
+    <li class="prev">
+      <a href="/2026/12/07/ARM%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4%E5%8F%82%E6%95%B0%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%A7%84%E5%88%99%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/" title="ARM汇编指令参数与使用规则速成讲义"><i class="icon icon-angle-left" aria-hidden="true"></i><span>&nbsp;&nbsp;上一篇</span></a>
+    </li>
+    
+    
+    <li class="next">
+      <a href="/2026/12/07/%E5%AD%98%E5%82%A8%E4%B8%8E%E6%80%BB%E7%BA%BF%E8%BF%9B%E9%98%B6%E8%AE%B2%E4%B9%89/" title="存储与总线进阶讲义"><span>下一篇&nbsp;&nbsp;</span><i class="icon icon-angle-right" aria-hidden="true"></i></a>
+    </li>
+    
+    
+  </ul>
+  
+  
+  <!-- Button trigger modal -->
+  <button type="button" class="btn btn-fancy btn-donate pop-onhover bg-gradient-warning" data-toggle="modal" data-target="#donateModal"><span>赏</span></button>
+  <!-- <div class="wave-icon wave-icon-danger btn-donate" data-toggle="modal" data-target="#donateModal">
+    <div class="wave-circle"><span class="icon"><i class="icon icon-bill"></i></span></div>
+  </div> -->
+  
+  
+  <div class="bar-right">
+    
+    <div class="share-component" data-sites="weibo,qq,wechat,facebook,twitter" data-mobile-sites="weibo,qq,qzone"></div>
+    
+  </div>
+  </div>
+</nav>
+  
+<!-- Modal -->
+<div class="modal modal-center modal-small modal-xs-full fade" id="donateModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content donate">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <div class="modal-body">
+        <div class="donate-box">
+          <div class="donate-head">
+            <p>感谢您的支持，我会继续努力的!</p>
+          </div>
+          <div class="tab-content">
+            <div role="tabpanel" class="tab-pane fade active in" id="alipay">
+              <div class="donate-payimg">
+                <img src="/images/donate/alipayimg.png" alt="扫码支持" title="扫一扫" />
+              </div>
+              <p class="text-muted mv">扫码打赏，你说多少就多少</p>
+              <p class="text-grey">打开支付宝扫一扫，即可进行扫码打赏哦</p>
+            </div>
+            <div role="tabpanel" class="tab-pane fade" id="wechatpay">
+              <div class="donate-payimg">
+                <img src="/images/donate/wechatpayimg.png" alt="扫码支持" title="扫一扫" />
+              </div>
+              <p class="text-muted mv">扫码打赏，你说多少就多少</p>
+              <p class="text-grey">打开微信扫一扫，即可进行扫码打赏哦</p>
+            </div>
+          </div>
+          <div class="donate-footer">
+            <ul class="nav nav-tabs nav-justified" role="tablist">
+              <li role="presentation" class="active">
+                <a href="#alipay" id="alipay-tab" role="tab" data-toggle="tab" aria-controls="alipay" aria-expanded="true"><i class="icon icon-alipay"></i> 支付宝</a>
+              </li>
+              <li role="presentation" class="">
+                <a href="#wechatpay" role="tab" id="wechatpay-tab" data-toggle="tab" aria-controls="wechatpay" aria-expanded="false"><i class="icon icon-wepay"></i> 微信支付</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+</main>
+
+  <footer class="footer" itemscope itemtype="http://schema.org/WPFooter">
+	
+	
+    <ul class="social-links">
+    	
+        <li><a href="https://github.com/cofess" target="_blank" title="Github" data-toggle=tooltip data-placement=top><i class="icon icon-github"></i></a></li>
+        
+        <li><a href="http://weibo.com/cofess" target="_blank" title="Weibo" data-toggle=tooltip data-placement=top><i class="icon icon-weibo"></i></a></li>
+        
+        <li><a href="https://twitter.com/iwebued" target="_blank" title="Twitter" data-toggle=tooltip data-placement=top><i class="icon icon-twitter"></i></a></li>
+        
+        <li><a href="https://www.behance.net/cofess" target="_blank" title="Behance" data-toggle=tooltip data-placement=top><i class="icon icon-behance"></i></a></li>
+        
+        <li><a href="/atom.xml" target="_blank" title="Rss" data-toggle=tooltip data-placement=top><i class="icon icon-rss"></i></a></li>
+        
+    </ul>
+
+    <div class="copyright">
+    	
+        <div class="publishby">
+        	Theme by <a href="https://github.com/cofess" target="_blank"> cofess </a>base on <a href="https://github.com/cofess/hexo-theme-pure" target="_blank">pure</a>.
+        </div>
+    </div>
+</footer>
+  <script src="//cdn.jsdelivr.net/npm/jquery@1.12.4/dist/jquery.min.js"></script>
+<script>
+window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')
+</script>
+
+<script src="/js/plugin.min.js"></script>
+
+
+<script src="/js/application.js"></script>
+
+
+    <script>
+(function (window) {
+    var INSIGHT_CONFIG = {
+        TRANSLATION: {
+            POSTS: '文章',
+            PAGES: '页面',
+            CATEGORIES: '分类',
+            TAGS: '标签',
+            UNTITLED: '(未命名)',
+        },
+        ROOT_URL: '/',
+        CONTENT_URL: '/content.json',
+    };
+    window.INSIGHT_CONFIG = INSIGHT_CONFIG;
+})(window);
+</script>
+
+<script src="/js/insight.js"></script>
+
+
+
+
+
+
+   
+
+
+
+
+   
+    
+  <script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/valine"></script>
+  <script type="text/javascript">
+  var GUEST = ['nick', 'mail', 'link'];
+  var meta = 'nick,mail,link';
+  meta = meta.split(',').filter(function(item) {
+    return GUEST.indexOf(item) > -1;
+  });
+  new Valine({
+    el: '#vcomments',
+    verify: false,
+    notify: false,
+    appId: '',
+    appKey: '',
+    placeholder: 'Just go go',
+    avatar: 'mm',
+    meta: meta,
+    pageSize: '10' || 10,
+    visitor: false
+  });
+  </script>
+
+     
+
+
+
+
+
+
+
+</body>
+</html>
