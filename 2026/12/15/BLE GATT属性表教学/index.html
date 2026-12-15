@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+  <meta charset="utf-8">
+  
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui">
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="format-detection" content="telephone=no,email=no,adress=no">
+  <!-- Color theme for statusbar -->
+  <meta name="theme-color" content="#000000" />
+  <!-- 强制页面在当前窗口以独立页面显示,防止别人在框架里调用页面 -->
+  <meta http-equiv="window-target" content="_top" />
+  
+  
+  <title>BLE GATT 属性表教学：从 svcCustList[] 读懂服务、特征与描述符 | Hexo</title>
+  <meta name="description" content="BLE GATT 属性表教学：从一段 svcCustList[] 读懂服务、特征与描述符 适用读者：正在阅读 BLE 外设固件、需要理解 GATT 数据库结构、或准备自定义 BLE 服务的嵌入式开发者。参考标准：Bluetooth Core Specification, Vol 3, Part G（GATT）。  1. 文档目标读完本文，你应当能够：  说清 GATT 中 服务声明、特征声明、特征">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BLE GATT 属性表教学：从 svcCustList[] 读懂服务、特征与描述符">
+<meta property="og:url" content="http://example.com/2026/12/15/BLE%20GATT%E5%B1%9E%E6%80%A7%E8%A1%A8%E6%95%99%E5%AD%A6/index.html">
+<meta property="og:site_name" content="个人博客">
+<meta property="og:description" content="BLE GATT 属性表教学：从一段 svcCustList[] 读懂服务、特征与描述符 适用读者：正在阅读 BLE 外设固件、需要理解 GATT 数据库结构、或准备自定义 BLE 服务的嵌入式开发者。参考标准：Bluetooth Core Specification, Vol 3, Part G（GATT）。  1. 文档目标读完本文，你应当能够：  说清 GATT 中 服务声明、特征声明、特征">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-14T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-15T03:35:23.818Z">
+<meta property="article:author" content="Napat">
+<meta property="article:tag" content="BLE">
+<meta property="article:tag" content="GATT">
+<meta property="article:tag" content="蓝牙">
+<meta property="article:tag" content="属性表">
+<meta name="twitter:card" content="summary">
+  <!-- Canonical links -->
+  <link rel="canonical" href="http://example.com/2026/12/15/BLE%20GATT%E5%B1%9E%E6%80%A7%E8%A1%A8%E6%95%99%E5%AD%A6/index.html">
+  
+    <link rel="alternate" href="/atom.xml" title="个人博客" type="application/atom+xml">
+  
+  
+    <link rel="icon" href="/favicon.png" type="image/x-icon">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+  
+  
+  
+<meta name="generator" content="Hexo 6.2.0"></head>
+
+
+<body class="main-center" itemscope itemtype="http://schema.org/WebPage">
+  <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+  <div class="slimContent">
+    <div class="navbar-header">
+      
+      
+      <div class="profile-block text-center">
+        <a id="avatar" href="https://github.com/cofess" target="_blank">
+          <img class="img-circle img-rotate" src="/images/avatar.jpg" width="200" height="200">
+        </a>
+        <h2 id="name" class="hidden-xs hidden-sm">昵称</h2>
+        <h3 id="title" class="hidden-xs hidden-sm hidden-md">Web Developer &amp; Designer</h3>
+        <small id="location" class="text-muted hidden-xs hidden-sm"><i class="icon icon-map-marker"></i> Shenzhen, China</small>
+      </div>
+      
+      <div class="search" id="search-form-wrap">
+
+    <form class="search-form sidebar-form">
+        <div class="input-group">
+            <input type="text" class="search-form-input form-control" placeholder="搜索" />
+            <span class="input-group-btn">
+                <button type="submit" class="search-form-submit btn btn-flat" onclick="return false;"><i class="icon icon-search"></i></button>
+            </span>
+        </div>
+    </form>
+    <div class="ins-search">
+  <div class="ins-search-mask"></div>
+  <div class="ins-search-container">
+    <div class="ins-input-wrapper">
+      <input type="text" class="ins-search-input" placeholder="想要查找什么..." x-webkit-speech />
+      <button type="button" class="close ins-close ins-selectable" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="ins-section-wrapper">
+      <div class="ins-section-container"></div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+      <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+    <nav id="main-navbar" class="collapse navbar-collapse" itemscope itemtype="http://schema.org/SiteNavigationElement" role="navigation">
+      <ul class="nav navbar-nav main-nav ">
+        
+        
+        <li class="menu-item menu-item-home">
+          <a href="/">
+            
+            <i class="icon icon-home-fill"></i>
+            
+            <span class="menu-title">首页</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/">
+            
+            <i class="icon icon-archives-fill"></i>
+            
+            <span class="menu-title">归档</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-categories">
+          <a href="/categories/">
+            
+            <i class="icon icon-folder"></i>
+            
+            <span class="menu-title">分类</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/">
+            
+            <i class="icon icon-tags"></i>
+            
+            <span class="menu-title">标签</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-repository">
+          <a href="/repository/">
+            
+            <i class="icon icon-project"></i>
+            
+            <span class="menu-title">项目</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-books">
+          <a href="/books/">
+            
+            <i class="icon icon-book-fill"></i>
+            
+            <span class="menu-title">书单</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-links">
+          <a href="/links/">
+            
+            <i class="icon icon-friendship"></i>
+            
+            <span class="menu-title">友链</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/">
+            
+            <i class="icon icon-cup-fill"></i>
+            
+            <span class="menu-title">关于</span>
+          </a>
+        </li>
+        
+      </ul>
+      
+	
+    <ul class="social-links">
+    	
+        <li><a href="https://github.com/cofess" target="_blank" title="Github" data-toggle=tooltip data-placement=top><i class="icon icon-github"></i></a></li>
+        
+        <li><a href="http://weibo.com/cofess" target="_blank" title="Weibo" data-toggle=tooltip data-placement=top><i class="icon icon-weibo"></i></a></li>
+        
+        <li><a href="https://twitter.com/iwebued" target="_blank" title="Twitter" data-toggle=tooltip data-placement=top><i class="icon icon-twitter"></i></a></li>
+        
+        <li><a href="https://www.behance.net/cofess" target="_blank" title="Behance" data-toggle=tooltip data-placement=top><i class="icon icon-behance"></i></a></li>
+        
+        <li><a href="/atom.xml" target="_blank" title="Rss" data-toggle=tooltip data-placement=top><i class="icon icon-rss"></i></a></li>
+        
+    </ul>
+
+    </nav>
+  </div>
+</header>
+
+  
+    <aside class="sidebar" itemscope itemtype="http://schema.org/WPSideBar">
+  <div class="slimContent">
+    
+      <div class="widget">
+    <h3 class="widget-title">公告</h3>
+    <div class="widget-body">
+        <div id="board">
+            <div class="content">
+                <p>欢迎交流与分享经验!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget-body">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/C-C/">C/C++</a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Linux/">Linux</a><span class="category-list-count">15</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Qt/">Qt</a><span class="category-list-count">10</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8C%BB%E5%AD%A6%E5%9F%BA%E7%A1%80/">医学基础</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/">博客搭建</a><span class="category-list-count">4</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a><span class="category-list-count">20</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/">开发工具</a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/">网络通信</a><span class="category-list-count">5</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget-body">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI%E6%B2%9F%E9%80%9A/" rel="tag">AI沟通</a><span class="tag-list-count">2</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ARM/" rel="tag">ARM</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/BLE/" rel="tag">BLE</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Cache/" rel="tag">Cache</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Cortex-M/" rel="tag">Cortex-M</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/C%E8%AF%AD%E8%A8%80/" rel="tag">C语言</a><span class="tag-list-count">6</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/DMA/" rel="tag">DMA</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ESP32-TLS/" rel="tag">ESP32 TLS</a><span class="tag-list-count">8</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/FPU/" rel="tag">FPU</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Flash/" rel="tag">Flash</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/FreeRTOS/" rel="tag">FreeRTOS</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GATT/" rel="tag">GATT</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Git/" rel="tag">Git</a><span class="tag-list-count">5</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/HardFault/" rel="tag">HardFault</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a><span class="tag-list-count">3</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/" rel="tag">Linux应用开发</a><span class="tag-list-count">6</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/" rel="tag">Linux驱动开发</a><span class="tag-list-count">9</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/MPU/" rel="tag">MPU</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/MQTT/" rel="tag">MQTT</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Markdown/" rel="tag">Markdown</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Modbus/" rel="tag">Modbus</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/NR-Micro-Shell/" rel="tag">NR Micro Shell</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/PID/" rel="tag">PID</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Qt/" rel="tag">Qt</a><span class="tag-list-count">10</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/RS485/" rel="tag">RS485</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/RTOS/" rel="tag">RTOS</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AD%E6%96%AD/" rel="tag">中断</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1/" rel="tag">串口通信</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5/" rel="tag">事实核查</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" rel="tag">单片机</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%AE%9E%E6%97%B6%E7%B3%BB%E7%BB%9F/" rel="tag">实时系统</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B1%9E%E6%80%A7%E8%A1%A8/" rel="tag">属性表</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F/" rel="tag">嵌入式系统</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/" rel="tag">底层原理</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E5%8D%81%E4%BA%8C%E5%AF%BC%E8%81%94-%E5%AF%BC%E8%81%94%E8%AE%A1%E7%AE%97/" rel="tag">心电图 ECG 十二导联 导联计算</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E8%82%A2%E4%BD%93%E5%AF%BC%E8%81%94/" rel="tag">心电图 ECG 肢体导联</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" rel="tag">性能优化</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%80%BB%E7%BA%BF/" rel="tag">总线</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/" rel="tag">提示词工程</a><span class="tag-list-count">2</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" rel="tag">数据结构</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%B1%87%E7%BC%96/" rel="tag">汇编</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/" rel="tag">网络通信</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%93%9D%E7%89%99/" rel="tag">蓝牙</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%B0%83%E8%AF%95/" rel="tag">调试</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90/" rel="tag">需求分析</a><span class="tag-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget-body tagcloud">
+      <a href="/tags/AI%E6%B2%9F%E9%80%9A/" style="font-size: 13.14px;">AI沟通</a> <a href="/tags/ARM/" style="font-size: 13px;">ARM</a> <a href="/tags/BLE/" style="font-size: 13px;">BLE</a> <a href="/tags/Cache/" style="font-size: 13px;">Cache</a> <a href="/tags/Cortex-M/" style="font-size: 13px;">Cortex-M</a> <a href="/tags/C%E8%AF%AD%E8%A8%80/" style="font-size: 13.57px;">C语言</a> <a href="/tags/DMA/" style="font-size: 13px;">DMA</a> <a href="/tags/ESP32-TLS/" style="font-size: 13.71px;">ESP32 TLS</a> <a href="/tags/FPU/" style="font-size: 13px;">FPU</a> <a href="/tags/Flash/" style="font-size: 13px;">Flash</a> <a href="/tags/FreeRTOS/" style="font-size: 13px;">FreeRTOS</a> <a href="/tags/GATT/" style="font-size: 13px;">GATT</a> <a href="/tags/Git/" style="font-size: 13.43px;">Git</a> <a href="/tags/HardFault/" style="font-size: 13px;">HardFault</a> <a href="/tags/Hexo/" style="font-size: 13.29px;">Hexo</a> <a href="/tags/Linux%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/" style="font-size: 13.57px;">Linux应用开发</a> <a href="/tags/Linux%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/" style="font-size: 13.86px;">Linux驱动开发</a> <a href="/tags/MPU/" style="font-size: 13px;">MPU</a> <a href="/tags/MQTT/" style="font-size: 13px;">MQTT</a> <a href="/tags/Markdown/" style="font-size: 13px;">Markdown</a> <a href="/tags/Modbus/" style="font-size: 13px;">Modbus</a> <a href="/tags/NR-Micro-Shell/" style="font-size: 13px;">NR Micro Shell</a> <a href="/tags/PID/" style="font-size: 13px;">PID</a> <a href="/tags/Qt/" style="font-size: 14px;">Qt</a> <a href="/tags/RS485/" style="font-size: 13px;">RS485</a> <a href="/tags/RTOS/" style="font-size: 13px;">RTOS</a> <a href="/tags/%E4%B8%AD%E6%96%AD/" style="font-size: 13px;">中断</a> <a href="/tags/%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1/" style="font-size: 13px;">串口通信</a> <a href="/tags/%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5/" style="font-size: 13px;">事实核查</a> <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" style="font-size: 13px;">单片机</a> <a href="/tags/%E5%AE%9E%E6%97%B6%E7%B3%BB%E7%BB%9F/" style="font-size: 13px;">实时系统</a> <a href="/tags/%E5%B1%9E%E6%80%A7%E8%A1%A8/" style="font-size: 13px;">属性表</a> <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" style="font-size: 13px;">嵌入式</a> <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F/" style="font-size: 13px;">嵌入式系统</a> <a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/" style="font-size: 13px;">底层原理</a> <a href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E5%8D%81%E4%BA%8C%E5%AF%BC%E8%81%94-%E5%AF%BC%E8%81%94%E8%AE%A1%E7%AE%97/" style="font-size: 13px;">心电图 ECG 十二导联 导联计算</a> <a href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E8%82%A2%E4%BD%93%E5%AF%BC%E8%81%94/" style="font-size: 13px;">心电图 ECG 肢体导联</a> <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" style="font-size: 13px;">性能优化</a> <a href="/tags/%E6%80%BB%E7%BA%BF/" style="font-size: 13px;">总线</a> <a href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/" style="font-size: 13.14px;">提示词工程</a> <a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" style="font-size: 13px;">数据结构</a> <a href="/tags/%E6%B1%87%E7%BC%96/" style="font-size: 13px;">汇编</a> <a href="/tags/%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/" style="font-size: 13px;">网络通信</a> <a href="/tags/%E8%93%9D%E7%89%99/" style="font-size: 13px;">蓝牙</a> <a href="/tags/%E8%B0%83%E8%AF%95/" style="font-size: 13px;">调试</a> <a href="/tags/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90/" style="font-size: 13px;">需求分析</a>
+    </div>
+  </div>
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget-body">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a><span class="archive-list-count">7</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/09/">九月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/05/">五月 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/03/">三月 2025</a><span class="archive-list-count">12</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/12/">十二月 2024</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/12/">十二月 2023</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/10/">十月 2023</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/09/">九月 2023</a><span class="archive-list-count">13</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/01/">一月 2023</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/12/">十二月 2022</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/11/">十一月 2022</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/10/">十月 2022</a><span class="archive-list-count">8</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/09/">九月 2022</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/08/">八月 2022</a><span class="archive-list-count">5</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget-body">
+      <ul class="recent-post-list list-unstyled no-thumbnail">
+        
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/15/BLE%20GATT%E5%B1%9E%E6%80%A7%E8%A1%A8%E6%95%99%E5%AD%A6/" class="title">BLE GATT 属性表教学：从 svcCustList[] 读懂服务、特征与描述符</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-14T16:00:00.000Z" itemprop="datePublished">2026-12-15</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6%E5%AD%A6%E4%B9%A0%E6%89%8B%E5%86%8C/" class="title">嵌入式系统底层原理与运行机制学习手册</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T04:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/ARM%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4%E5%8F%82%E6%95%B0%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%A7%84%E5%88%99%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/" class="title">ARM汇编指令参数与使用规则速成讲义</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T03:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/HardFault%E7%8E%B0%E5%9C%BA%E5%88%86%E6%9E%90%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/" class="title">HardFault现场分析速成讲义</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T02:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/%E5%AD%98%E5%82%A8%E4%B8%8E%E6%80%BB%E7%BA%BF%E8%BF%9B%E9%98%B6%E8%AE%B2%E4%B9%89/" class="title">存储与总线进阶讲义</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T01:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+      </ul>
+    </div>
+  </div>
+  
+
+    
+  </div>
+</aside>
+
+  
+  
+<main class="main" role="main">
+  <div class="content">
+  <article id="post-BLE GATT属性表教学" class="article article-type-post" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div class="article-header">
+      
+        
+  
+    <h1 class="article-title" itemprop="name">
+      BLE GATT 属性表教学：从 svcCustList[] 读懂服务、特征与描述符
+    </h1>
+  
+
+      
+      <div class="article-meta">
+        <span class="article-date">
+    <i class="icon icon-calendar-check"></i>
+	<a href="/2026/12/15/BLE%20GATT%E5%B1%9E%E6%80%A7%E8%A1%A8%E6%95%99%E5%AD%A6/" class="article-date">
+	  <time datetime="2026-12-14T16:00:00.000Z" itemprop="datePublished">2026-12-15</time>
+	</a>
+</span>
+        
+  <span class="article-category">
+    <i class="icon icon-folder"></i>
+    <a class="article-category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+  </span>
+
+        
+  <span class="article-tag">
+    <i class="icon icon-tags"></i>
+	<a class="article-tag-link-link" href="/tags/BLE/" rel="tag">BLE</a>, <a class="article-tag-link-link" href="/tags/GATT/" rel="tag">GATT</a>, <a class="article-tag-link-link" href="/tags/%E5%B1%9E%E6%80%A7%E8%A1%A8/" rel="tag">属性表</a>, <a class="article-tag-link-link" href="/tags/%E8%93%9D%E7%89%99/" rel="tag">蓝牙</a>
+  </span>
+
+
+        
+
+        <span class="post-comment"><i class="icon icon-comment"></i> <a href="/2026/12/15/BLE%20GATT%E5%B1%9E%E6%80%A7%E8%A1%A8%E6%95%99%E5%AD%A6/#comments" class="article-comment-link">评论</a></span>
+        
+      </div>
+    </div>
+    <div class="article-entry marked-body" itemprop="articleBody">
+      
+        <h1 id="BLE-GATT-属性表教学：从一段-svcCustList-读懂服务、特征与描述符"><a href="#BLE-GATT-属性表教学：从一段-svcCustList-读懂服务、特征与描述符" class="headerlink" title="BLE GATT 属性表教学：从一段 svcCustList[] 读懂服务、特征与描述符"></a>BLE GATT 属性表教学：从一段 <code>svcCustList[]</code> 读懂服务、特征与描述符</h1><blockquote>
+<p>适用读者：正在阅读 BLE 外设固件、需要理解 GATT 数据库结构、或准备自定义 BLE 服务的嵌入式开发者。<br>参考标准：Bluetooth Core Specification, Vol 3, Part G（GATT）。</p>
+</blockquote>
+<h2 id="1-文档目标"><a href="#1-文档目标" class="headerlink" title="1. 文档目标"></a>1. 文档目标</h2><p>读完本文，你应当能够：</p>
+<ul>
+<li>说清 GATT 中 <strong>服务声明、特征声明、特征值、描述符</strong> 分别是什么；</li>
+<li>理解它们在 <strong>属性表（Attribute Table）</strong> 中的物理排列顺序与归属关系；</li>
+<li>看懂类似下面的固件数组；</li>
+<li>判断某个描述符是”可选”还是”条件必需”。</li>
+</ul>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">static</span> attsAttr_t svcCustList[] =</span><br><span class="line">&#123;</span><br><span class="line">    &#123; attPrimSvcUuid, custSvcUuidData, ... &#125;,        <span class="comment">// 服务声明</span></span><br><span class="line">    &#123; attChUuid, CommandChData, ... &#125;,               <span class="comment">// 特征声明</span></span><br><span class="line">    &#123; CommandValUuid, CommandValData, ... &#125;,         <span class="comment">// 特征值</span></span><br><span class="line">    &#123; attCliChCfgUuid, ... &#125;,                        <span class="comment">// CCCD 描述符</span></span><br><span class="line">    ...</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h2 id="2-核心心智模型：一切皆属性"><a href="#2-核心心智模型：一切皆属性" class="headerlink" title="2. 核心心智模型：一切皆属性"></a>2. 核心心智模型：一切皆属性</h2><p>GATT 服务器对外提供的数据，最终都存储在 <strong>属性表</strong> 中。每个属性由四部分组成：</p>
+<table>
+<thead>
+<tr>
+<th>组成部分</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>句柄 Handle</td>
+<td>属性的唯一地址，如 0x0001</td>
+</tr>
+<tr>
+<td>类型 Type</td>
+<td>一个 UUID，标识这个属性”是什么”</td>
+</tr>
+<tr>
+<td>值 Value</td>
+<td>属性承载的数据</td>
+</tr>
+<tr>
+<td>权限 Permissions</td>
+<td>读&#x2F;写&#x2F;认证等访问控制</td>
+</tr>
+</tbody></table>
+<p>协议规定：属性表中的属性必须按句柄递增顺序排列。固件里的静态数组，通常就是按这个顺序预先排好的 GATT 数据库。</p>
+<p>GATT 的层次结构是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">Profile（配置文件）</span><br><span class="line">└── Service（服务）                 ← 容器</span><br><span class="line">    ├── Characteristic（特征）       ← 数据单元</span><br><span class="line">    │   ├── Characteristic Declaration</span><br><span class="line">    │   ├── Characteristic Value</span><br><span class="line">    │   └── Descriptor(s)           ← 可选，条件必需除外</span><br><span class="line">    └── Characteristic ...</span><br></pre></td></tr></table></figure>
+
+<p>关键关系：</p>
+<ul>
+<li>服务是特征的容器；</li>
+<li>特征是承载数据的最小单元；</li>
+<li>描述符附着在特征上，用于描述或配置特征值；</li>
+<li>在扁平属性表中，层次关系靠 <strong>声明 + 物理顺序</strong> 来表达。</li>
+</ul>
+<h2 id="3-三个核心概念"><a href="#3-三个核心概念" class="headerlink" title="3. 三个核心概念"></a>3. 三个核心概念</h2><h3 id="3-1-服务声明-Service-Declaration"><a href="#3-1-服务声明-Service-Declaration" class="headerlink" title="3.1 服务声明 Service Declaration"></a>3.1 服务声明 Service Declaration</h3><p>服务声明是 <strong>一个服务定义的第一个属性</strong>，作用是标记”一个新服务从这里开始”。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>标准定义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>属性类型 Type</td>
+<td>0x2800 Primary Service，或 0x2801 Secondary Service</td>
+</tr>
+<tr>
+<td>属性值 Value</td>
+<td>该服务的 UUID，16 位或 128 位</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>永远只读</td>
+</tr>
+<tr>
+<td>边界</td>
+<td>服务结束于下一个服务声明出现之前，或属性表最大句柄</td>
+</tr>
+</tbody></table>
+<p>它本身不承载业务数据，只是 <strong>容器边界标记</strong>。</p>
+<p>代码映射：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">    attPrimSvcUuid,              <span class="comment">// 类型：Primary Service Declaration</span></span><br><span class="line">    (<span class="type">uint8_t</span> *) custSvcUuidData, <span class="comment">// 值：自定义服务 UUID</span></span><br><span class="line">    ...</span><br><span class="line">    ATTS_PERMIT_READ</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-2-特征声明-Characteristic-Declaration"><a href="#3-2-特征声明-Characteristic-Declaration" class="headerlink" title="3.2 特征声明 Characteristic Declaration"></a>3.2 特征声明 Characteristic Declaration</h3><p>特征声明是 <strong>一个特征定义的第一个属性</strong>，负责”介绍”紧随其后的特征值。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>标准定义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>属性类型 Type</td>
+<td>固定为 0x2803</td>
+</tr>
+<tr>
+<td>属性值 Value</td>
+<td>结构化组合：特征属性 Properties + 特征值句柄 Value Handle + 特征 UUID</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>永远只读</td>
+</tr>
+<tr>
+<td>关键规则</td>
+<td>特征值句柄通常等于特征声明句柄 + 1</td>
+</tr>
+</tbody></table>
+<p>特征声明中的 Value 不是业务数据，而是 <strong>元数据</strong>，告诉客户端：</p>
+<ul>
+<li>这个特征支持读、写、通知还是指示；</li>
+<li>真正的特征值在哪个句柄；</li>
+<li>这个特征是什么 UUID。</li>
+</ul>
+<p>代码映射：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">    attChUuid,                 <span class="comment">// 类型：Characteristic Declaration</span></span><br><span class="line">    (<span class="type">uint8_t</span> *) CommandChData, <span class="comment">// 值：属性位域 + 值句柄 + 特征UUID</span></span><br><span class="line">    ...</span><br><span class="line">    ATTS_PERMIT_READ</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="3-3-特征值-Characteristic-Value"><a href="#3-3-特征值-Characteristic-Value" class="headerlink" title="3.3 特征值 Characteristic Value"></a>3.3 特征值 Characteristic Value</h3><p>特征值才是 <strong>真正存放业务数据的属性</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>标准定义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>属性类型 Type</td>
+<td>该特征自己的 UUID，16 位或 128 位</td>
+</tr>
+<tr>
+<td>属性值 Value</td>
+<td>实际业务数据，如命令、温度、心率</td>
+</tr>
+<tr>
+<td>权限</td>
+<td>由特征 Properties 和服务器策略决定</td>
+</tr>
+</tbody></table>
+<p>代码映射：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">    CommandValUuid,             <span class="comment">// 类型：特征值 UUID</span></span><br><span class="line">    (<span class="type">uint8_t</span> *) CommandValData, <span class="comment">// 值：真正接收/发送的数据</span></span><br><span class="line">    ...</span><br><span class="line">    ATTS_PERMIT_WRITE | ATTS_PERMIT_READ</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="4-标准属性表排列顺序"><a href="#4-标准属性表排列顺序" class="headerlink" title="4. 标准属性表排列顺序"></a>4. 标准属性表排列顺序</h2><p>在 GATT 属性表中，顺序是协议强制规定的，不能随意打乱：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">服务声明</span><br><span class="line">├── 特征声明</span><br><span class="line">│   ├── 特征值</span><br><span class="line">│   └── 描述符（0 个或多个）</span><br><span class="line">├── 特征声明</span><br><span class="line">│   ├── 特征值</span><br><span class="line">│   └── 描述符</span><br><span class="line">└── ...</span><br><span class="line">下一个服务声明</span><br></pre></td></tr></table></figure>
+
+<p>必须记住三条规则：</p>
+<ol>
+<li>服务声明开启一个服务容器；</li>
+<li>特征声明后面紧跟它的特征值；</li>
+<li>特征定义结束于下一个特征声明或下一个服务声明出现时。</li>
+</ol>
+<p>因此，描述符虽然没有被特征声明直接”引用”，但它放在某个特征值之后、下一个特征声明之前，就 <strong>归属于最近的那个特征</strong>。</p>
+<h2 id="5-描述符：可选，但存在条件必需"><a href="#5-描述符：可选，但存在条件必需" class="headerlink" title="5. 描述符：可选，但存在条件必需"></a>5. 描述符：可选，但存在条件必需</h2><p>一个特征定义的最小构成是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">特征声明（必需）</span><br><span class="line">特征值（必需）</span><br><span class="line">描述符（0 个或多个，可选）</span><br></pre></td></tr></table></figure>
+
+<p>所以，描述符整体上是可选的。但要注意：有些描述符在特定条件下会变成 <strong>条件必需</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>描述符</th>
+<th>UUID</th>
+<th>是否可选</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Characteristic User Description</td>
+<td>0x2901</td>
+<td>可选</td>
+<td>按需添加</td>
+</tr>
+<tr>
+<td>Client Characteristic Configuration（CCCD）</td>
+<td>0x2902</td>
+<td>条件必需</td>
+<td>特征支持 Notify 或 Indicate 时必须存在</td>
+</tr>
+<tr>
+<td>Server Characteristic Configuration（SCCD）</td>
+<td>0x2903</td>
+<td>条件必需</td>
+<td>特征支持 Broadcast 时必须存在</td>
+</tr>
+<tr>
+<td>Presentation Format</td>
+<td>0x2904</td>
+<td>可选</td>
+<td>按需添加</td>
+</tr>
+</tbody></table>
+<p>对应到代码：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">ifdef</span> INCLUDE_USER_DESCR</span></span><br><span class="line">&#123;</span><br><span class="line">    attChUserDescUuid, ...</span><br><span class="line">&#125;</span><br><span class="line"><span class="meta">#<span class="keyword">endif</span></span></span><br></pre></td></tr></table></figure>
+
+<p>这是典型的 <strong>可选描述符</strong>，编译宏不开就不存在。</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">    attCliChCfgUuid,</span><br><span class="line">    (<span class="type">uint8_t</span> *) CommandValClientChrConfigData,</span><br><span class="line">    ...</span><br><span class="line">    ATTS_SET_CCC,</span><br><span class="line">    ATTS_PERMIT_READ | ATTS_PERMIT_WRITE</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>这是 CCCD。如果该特征支持 Notify&#x2F;Indicate，它就必须存在；客户端通过写 CCCD 来开关通知。</p>
+<h2 id="6-用代码走一遍完整结构"><a href="#6-用代码走一遍完整结构" class="headerlink" title="6. 用代码走一遍完整结构"></a>6. 用代码走一遍完整结构</h2><p>简化后的代码结构如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">static</span> attsAttr_t svcCustList[] =</span><br><span class="line">&#123;</span><br><span class="line">    <span class="comment">// 服务声明：开启自定义服务容器</span></span><br><span class="line">    &#123; attPrimSvcUuid, custSvcUuidData, ... &#125;,</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 特征1：Command</span></span><br><span class="line">    &#123; attChUuid, CommandChData, ... &#125;,                            <span class="comment">// 特征声明</span></span><br><span class="line">    &#123; CommandValUuid, CommandValData, ... &#125;,                      <span class="comment">// 特征值</span></span><br><span class="line">    &#123; attCliChCfgUuid, CommandValClientChrConfigData, ... &#125;,      <span class="comment">// CCCD</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// 特征2：RtStream</span></span><br><span class="line">    &#123; attChUuid, RtStreamChData, ... &#125;,                           <span class="comment">// 特征声明</span></span><br><span class="line">    &#123; RtStreamValUuid, RtStreamValData, ... &#125;,                    <span class="comment">// 特征值</span></span><br><span class="line">    &#123; attCliChCfgUuid, RtStreamValClientChrConfigData, ... &#125;,     <span class="comment">// CCCD</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// 特征3：Heartbeat</span></span><br><span class="line">    &#123; attChUuid, HeartbeatChData, ... &#125;,                          <span class="comment">// 特征声明</span></span><br><span class="line">    &#123; HeartbeatValUuid, HeartbeatValData, ... &#125;,                  <span class="comment">// 特征值</span></span><br><span class="line">    &#123; attCliChCfgUuid, HeartbeatValClientChrConfigData, ... &#125;,    <span class="comment">// CCCD</span></span><br><span class="line"></span><br><span class="line">    <span class="comment">// 特征4：CommandWrite</span></span><br><span class="line">    &#123; attChUuid, CommandWriteChData, ... &#125;,                       <span class="comment">// 特征声明</span></span><br><span class="line">    &#123; CommandWriteValUuid, CommandWriteValData, ... &#125;             <span class="comment">// 特征值，仅写</span></span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<p>读法：</p>
+<ol>
+<li>第一项 <code>attPrimSvcUuid</code> 是服务声明，开启自定义服务；</li>
+<li>每个 <code>attChUuid</code> 是特征声明，介绍后面的特征值；</li>
+<li>特征值 UUID 条目承载实际数据；</li>
+<li><code>attCliChCfgUuid</code> 是 CCCD，归属于它上方最近的特征；</li>
+<li><code>CommandWriteValUuid</code> 只开写权限，表示客户端只能写、不能读。</li>
+</ol>
+<h2 id="7-常见标志位含义"><a href="#7-常见标志位含义" class="headerlink" title="7. 常见标志位含义"></a>7. 常见标志位含义</h2><p>以 Ambiq&#x2F;Cordio 风格为例：</p>
+<table>
+<thead>
+<tr>
+<th>标志</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ATTS_SET_UUID_128</td>
+<td>该属性使用 128 位 UUID</td>
+</tr>
+<tr>
+<td>ATTS_SET_VARIABLE_LEN</td>
+<td>特征值长度可变</td>
+</tr>
+<tr>
+<td>ATTS_SET_WRITE_CBACK</td>
+<td>客户端写入时触发回调，固件可处理数据</td>
+</tr>
+<tr>
+<td>ATTS_SET_CCC</td>
+<td>该属性是 CCCD</td>
+</tr>
+<tr>
+<td>ATTS_PERMIT_READ</td>
+<td>允许读</td>
+</tr>
+<tr>
+<td>ATTS_PERMIT_WRITE</td>
+<td>允许写</td>
+</tr>
+</tbody></table>
+<p>其中 <code>ATTS_SET_WRITE_CBACK</code> 很关键：手机写入特征值时，协议栈会回调固件，业务逻辑通常就在这里执行。</p>
+<h2 id="8-常见误区"><a href="#8-常见误区" class="headerlink" title="8. 常见误区"></a>8. 常见误区</h2><p><strong>误区 1：特征声明就是特征值</strong></p>
+<p>不是。特征声明是元数据，特征值才是数据。两者是两个独立属性，通常句柄相邻。</p>
+<p><strong>误区 2：描述符一定可选</strong></p>
+<p>整体可选，但 CCCD 在支持 Notify&#x2F;Indicate 时条件必需，SCCD 在支持 Broadcast 时条件必需。</p>
+<p><strong>误区 3：描述符靠 UUID 自动归属特征</strong></p>
+<p>不是。描述符通过 <strong>属性表中的物理位置</strong> 归属于最近的特征：它必须位于该特征值之后、下一个特征声明之前。</p>
+<p><strong>误区 4：服务声明里存业务数据</strong></p>
+<p>不是。服务声明只声明服务 UUID，是容器边界标记。</p>
+<h2 id="9-总结"><a href="#9-总结" class="headerlink" title="9. 总结"></a>9. 总结</h2><p>一句话概括：</p>
+<blockquote>
+<p>服务声明划定容器边界，特征声明描述数据入口，特征值承载业务数据，描述符配置或补充特征行为。</p>
+</blockquote>
+<p>在标准 GATT 属性表中：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">服务声明 → 特征声明 → 特征值 → 描述符 → 下一个特征声明 → ...</span><br></pre></td></tr></table></figure>
+
+<p>描述符整体可选，但 CCCD 在 Notify&#x2F;Indicate 场景下条件必需。理解这套”声明 + 值 + 物理顺序”的规则，就能读懂大多数 BLE 外设固件中的 GATT 属性表。</p>
+
+      
+    </div>
+    <div class="article-footer">
+      <blockquote class="mt-2x">
+  <ul class="post-copyright list-unstyled">
+    
+    <li class="post-copyright-link hidden-xs">
+      <strong>本文链接：</strong>
+      <a href="http://example.com/2026/12/15/BLE%20GATT%E5%B1%9E%E6%80%A7%E8%A1%A8%E6%95%99%E5%AD%A6/" title="BLE GATT 属性表教学：从 svcCustList[] 读懂服务、特征与描述符" target="_blank" rel="external">http://example.com/2026/12/15/BLE GATT属性表教学/</a>
+    </li>
+    
+    <li class="post-copyright-license">
+      <strong>版权声明： </strong> 本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="external">CC BY 4.0 CN协议</a> 许可协议。转载请注明出处！
+    </li>
+  </ul>
+</blockquote>
+
+
+<div class="panel panel-default panel-badger">
+  <div class="panel-body">
+    <figure class="media">
+      <div class="media-left">
+        <a href="https://github.com/cofess" target="_blank" class="img-burn thumb-sm visible-lg">
+          <img src="/images/avatar.jpg" class="img-rounded w-full" alt="">
+        </a>
+      </div>
+      <div class="media-body">
+        <h3 class="media-heading"><a href="https://github.com/cofess" target="_blank"><span class="text-dark">昵称</span><small class="ml-1x">Web Developer &amp; Designer</small></a></h3>
+        <div>个人简介。</div>
+      </div>
+    </figure>
+  </div>
+</div>
+
+
+    </div>
+  </article>
+  
+    
+  <section id="comments">
+  	
+      <div id="vcomments"></div>
+    
+  </section>
+
+
+  
+</div>
+
+  <nav class="bar bar-footer clearfix" data-stick-bottom>
+  <div class="bar-inner">
+  
+  <ul class="pager pull-left">
+    
+    
+    <li class="next">
+      <a href="/2026/12/07/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6%E5%AD%A6%E4%B9%A0%E6%89%8B%E5%86%8C/" title="嵌入式系统底层原理与运行机制学习手册"><span>下一篇&nbsp;&nbsp;</span><i class="icon icon-angle-right" aria-hidden="true"></i></a>
+    </li>
+    
+    
+  </ul>
+  
+  
+  <!-- Button trigger modal -->
+  <button type="button" class="btn btn-fancy btn-donate pop-onhover bg-gradient-warning" data-toggle="modal" data-target="#donateModal"><span>赏</span></button>
+  <!-- <div class="wave-icon wave-icon-danger btn-donate" data-toggle="modal" data-target="#donateModal">
+    <div class="wave-circle"><span class="icon"><i class="icon icon-bill"></i></span></div>
+  </div> -->
+  
+  
+  <div class="bar-right">
+    
+    <div class="share-component" data-sites="weibo,qq,wechat,facebook,twitter" data-mobile-sites="weibo,qq,qzone"></div>
+    
+  </div>
+  </div>
+</nav>
+  
+<!-- Modal -->
+<div class="modal modal-center modal-small modal-xs-full fade" id="donateModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content donate">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <div class="modal-body">
+        <div class="donate-box">
+          <div class="donate-head">
+            <p>感谢您的支持，我会继续努力的!</p>
+          </div>
+          <div class="tab-content">
+            <div role="tabpanel" class="tab-pane fade active in" id="alipay">
+              <div class="donate-payimg">
+                <img src="/images/donate/alipayimg.png" alt="扫码支持" title="扫一扫" />
+              </div>
+              <p class="text-muted mv">扫码打赏，你说多少就多少</p>
+              <p class="text-grey">打开支付宝扫一扫，即可进行扫码打赏哦</p>
+            </div>
+            <div role="tabpanel" class="tab-pane fade" id="wechatpay">
+              <div class="donate-payimg">
+                <img src="/images/donate/wechatpayimg.png" alt="扫码支持" title="扫一扫" />
+              </div>
+              <p class="text-muted mv">扫码打赏，你说多少就多少</p>
+              <p class="text-grey">打开微信扫一扫，即可进行扫码打赏哦</p>
+            </div>
+          </div>
+          <div class="donate-footer">
+            <ul class="nav nav-tabs nav-justified" role="tablist">
+              <li role="presentation" class="active">
+                <a href="#alipay" id="alipay-tab" role="tab" data-toggle="tab" aria-controls="alipay" aria-expanded="true"><i class="icon icon-alipay"></i> 支付宝</a>
+              </li>
+              <li role="presentation" class="">
+                <a href="#wechatpay" role="tab" id="wechatpay-tab" data-toggle="tab" aria-controls="wechatpay" aria-expanded="false"><i class="icon icon-wepay"></i> 微信支付</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+</main>
+
+  <footer class="footer" itemscope itemtype="http://schema.org/WPFooter">
+	
+	
+    <ul class="social-links">
+    	
+        <li><a href="https://github.com/cofess" target="_blank" title="Github" data-toggle=tooltip data-placement=top><i class="icon icon-github"></i></a></li>
+        
+        <li><a href="http://weibo.com/cofess" target="_blank" title="Weibo" data-toggle=tooltip data-placement=top><i class="icon icon-weibo"></i></a></li>
+        
+        <li><a href="https://twitter.com/iwebued" target="_blank" title="Twitter" data-toggle=tooltip data-placement=top><i class="icon icon-twitter"></i></a></li>
+        
+        <li><a href="https://www.behance.net/cofess" target="_blank" title="Behance" data-toggle=tooltip data-placement=top><i class="icon icon-behance"></i></a></li>
+        
+        <li><a href="/atom.xml" target="_blank" title="Rss" data-toggle=tooltip data-placement=top><i class="icon icon-rss"></i></a></li>
+        
+    </ul>
+
+    <div class="copyright">
+    	
+        <div class="publishby">
+        	Theme by <a href="https://github.com/cofess" target="_blank"> cofess </a>base on <a href="https://github.com/cofess/hexo-theme-pure" target="_blank">pure</a>.
+        </div>
+    </div>
+</footer>
+  <script src="//cdn.jsdelivr.net/npm/jquery@1.12.4/dist/jquery.min.js"></script>
+<script>
+window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')
+</script>
+
+<script src="/js/plugin.min.js"></script>
+
+
+<script src="/js/application.js"></script>
+
+
+    <script>
+(function (window) {
+    var INSIGHT_CONFIG = {
+        TRANSLATION: {
+            POSTS: '文章',
+            PAGES: '页面',
+            CATEGORIES: '分类',
+            TAGS: '标签',
+            UNTITLED: '(未命名)',
+        },
+        ROOT_URL: '/',
+        CONTENT_URL: '/content.json',
+    };
+    window.INSIGHT_CONFIG = INSIGHT_CONFIG;
+})(window);
+</script>
+
+<script src="/js/insight.js"></script>
+
+
+
+
+
+
+   
+
+
+
+
+   
+    
+  <script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/valine"></script>
+  <script type="text/javascript">
+  var GUEST = ['nick', 'mail', 'link'];
+  var meta = 'nick,mail,link';
+  meta = meta.split(',').filter(function(item) {
+    return GUEST.indexOf(item) > -1;
+  });
+  new Valine({
+    el: '#vcomments',
+    verify: false,
+    notify: false,
+    appId: '',
+    appKey: '',
+    placeholder: 'Just go go',
+    avatar: 'mm',
+    meta: meta,
+    pageSize: '10' || 10,
+    visitor: false
+  });
+  </script>
+
+     
+
+
+
+
+
+
+
+</body>
+</html>
