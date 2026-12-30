@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 未勾选 -->
+  <text x="160" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">未勾选</text>
+  <rect x="120" y="80" width="80" height="80" rx="12" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="3"/>
+  <text x="160" y="200" font-size="14" fill="#6B7280" text-anchor="middle">空框</text>
+  <!-- 勾选 -->
+  <text x="470" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">已勾选</text>
+  <rect x="430" y="80" width="80" height="80" rx="12" fill="#34C759"/>
+  <path d="M450 120 L470 140 L500 100" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="470" y="200" font-size="14" fill="#6B7280" text-anchor="middle">打勾</text>
+  <text x="320" y="228" font-size="15" fill="#374151" text-anchor="middle">复选框 Checkbox：勾选与未勾选两种状态</text>
+</svg>

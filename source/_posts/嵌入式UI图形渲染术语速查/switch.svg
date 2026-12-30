@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 开 -->
+  <text x="160" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">开 ON</text>
+  <rect x="80" y="80" width="160" height="80" rx="40" fill="#34C759"/>
+  <circle cx="200" cy="120" r="34" fill="#FFFFFF"/>
+  <text x="160" y="200" font-size="14" fill="#6B7280" text-anchor="middle">开关滑块在右侧</text>
+  <!-- 关 -->
+  <text x="470" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">关 OFF</text>
+  <rect x="400" y="80" width="160" height="80" rx="40" fill="#D1D5DB"/>
+  <circle cx="440" cy="120" r="34" fill="#FFFFFF"/>
+  <text x="480" y="200" font-size="14" fill="#6B7280" text-anchor="middle">开关滑块在左侧</text>
+  <text x="320" y="242" font-size="15" fill="#374151" text-anchor="middle">开关 Switch：在开与关之间切换</text>
+</svg>

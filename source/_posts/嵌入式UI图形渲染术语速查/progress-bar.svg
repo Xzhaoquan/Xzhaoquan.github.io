@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 轨道 -->
+  <rect x="80" y="80" width="480" height="28" rx="14" fill="#F3F4F6"/>
+  <!-- 已填充部分 -->
+  <rect x="80" y="80" width="288" height="28" rx="14" fill="#34C759"/>
+  <text x="320" y="62" font-size="18" fill="#374151" text-anchor="middle" font-weight="600">60%</text>
+  <text x="320" y="152" font-size="15" fill="#374151" text-anchor="middle">进度条 Progress Bar：表示任务完成进度</text>
+</svg>
