@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <text x="160" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">最近邻 Nearest</text>
+  <g fill="#34C759">
+    <rect x="80" y="200" width="40" height="40"/>
+    <rect x="120" y="160" width="40" height="40"/>
+    <rect x="120" y="200" width="40" height="40"/>
+    <rect x="160" y="120" width="40" height="40"/>
+    <rect x="160" y="160" width="40" height="40"/>
+    <rect x="200" y="80" width="40" height="40"/>
+    <rect x="200" y="120" width="40" height="40"/>
+    <rect x="200" y="160" width="40" height="40"/>
+  </g>
+  <text x="160" y="270" font-size="14" fill="#6B7280" text-anchor="middle">放大后呈马赛克</text>
+
+  <text x="470" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">双线性 Bilinear</text>
+  <line x1="360" y1="220" x2="580" y2="60" stroke="#34C759" stroke-width="52" opacity="0.25"/>
+  <line x1="360" y1="220" x2="580" y2="60" stroke="#34C759" stroke-width="36" stroke-linecap="round"/>
+  <text x="470" y="270" font-size="14" fill="#6B7280" text-anchor="middle">像素间插值，边缘平滑</text>
+</svg>

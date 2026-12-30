@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- z=0 最底层 -->
+  <rect x="70" y="120" width="220" height="140" rx="14" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="86" y="146" font-size="16" fill="#6B7280">z = 0</text>
+  <!-- z=1 中间层 -->
+  <rect x="150" y="78" width="220" height="140" rx="14" fill="#DCF5E8" stroke="#34C759" stroke-width="2"/>
+  <text x="166" y="104" font-size="16" fill="#374151">z = 1</text>
+  <!-- z=2 最上层 -->
+  <rect x="230" y="36" width="220" height="140" rx="14" fill="#34C759" opacity="0.9"/>
+  <text x="246" y="62" font-size="16" fill="#FFFFFF">z = 2</text>
+  <!-- 说明 -->
+  <text x="500" y="140" font-size="16" fill="#374151">z 越大越靠上，</text>
+  <text x="500" y="162" font-size="16" fill="#374151">会盖住 z 更小的控件。</text>
+</svg>

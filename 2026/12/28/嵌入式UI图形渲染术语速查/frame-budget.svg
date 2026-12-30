@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 预算线 -->
+  <line x1="413" y1="50" x2="413" y2="210" stroke="#FF3B30" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="413" y="40" font-size="14" fill="#FF3B30" text-anchor="middle">16.67 ms 预算</text>
+  <!-- 帧1 -->
+  <rect x="80" y="70" width="240" height="40" rx="8" fill="#34C759"/>
+  <text x="92" y="96" font-size="15" fill="#FFFFFF">帧 1 · 12 ms</text>
+  <!-- 帧2 -->
+  <rect x="80" y="120" width="360" height="40" rx="8" fill="#FF3B30"/>
+  <text x="92" y="146" font-size="15" fill="#FFFFFF">帧 2 · 18 ms（超预算）</text>
+  <!-- 帧3 -->
+  <rect x="80" y="170" width="200" height="40" rx="8" fill="#34C759"/>
+  <text x="92" y="196" font-size="15" fill="#FFFFFF">帧 3 · 10 ms</text>
+</svg>

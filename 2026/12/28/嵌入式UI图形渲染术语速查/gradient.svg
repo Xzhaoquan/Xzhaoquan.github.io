@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#DCF5E8"/>
+      <stop offset="1" stop-color="#34C759"/>
+    </linearGradient>
+  </defs>
+  <rect x="70" y="50" width="500" height="110" rx="16" fill="url(#grad)"/>
+  <text x="70" y="200" font-size="16" fill="#374151">起点</text>
+  <text x="556" y="200" font-size="16" fill="#374151" text-anchor="end">终点</text>
+  <text x="320" y="230" font-size="16" fill="#6B7280" text-anchor="middle">线性渐变 Linear Gradient：一种颜色逐渐过渡到另一种</text>
+</svg>

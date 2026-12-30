@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <clipPath id="top"><rect x="0" y="0" width="640" height="150"/></clipPath>
+    <clipPath id="bottom"><rect x="0" y="150" width="640" height="150"/></clipPath>
+  </defs>
+  <!-- 屏幕 -->
+  <rect x="120" y="40" width="320" height="220" rx="8" fill="#FFFFFF" stroke="#374151" stroke-width="2"/>
+  <!-- 上半：圆偏左 -->
+  <g clip-path="url(#top)">
+    <circle cx="220" cy="150" r="70" fill="#FF6B6B"/>
+  </g>
+  <!-- 下半：圆偏右（错位） -->
+  <g clip-path="url(#bottom)">
+    <circle cx="340" cy="150" r="70" fill="#FF6B6B"/>
+  </g>
+  <!-- 撕裂线 -->
+  <line x1="120" y1="150" x2="440" y2="150" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="280" y="295" font-size="16" fill="#374151" text-anchor="middle">撕裂 Tearing：同一屏上下两半显示不同帧</text>
+</svg>

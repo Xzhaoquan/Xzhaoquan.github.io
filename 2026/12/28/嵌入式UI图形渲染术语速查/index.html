@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang=zh>
+<head>
+  <meta charset="utf-8">
+  
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, minimal-ui">
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="Cache-Control" content="no-transform" />
+  <meta http-equiv="Cache-Control" content="no-siteapp" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="format-detection" content="telephone=no,email=no,adress=no">
+  <!-- Color theme for statusbar -->
+  <meta name="theme-color" content="#000000" />
+  <!-- 强制页面在当前窗口以独立页面显示,防止别人在框架里调用页面 -->
+  <meta http-equiv="window-target" content="_top" />
+  
+  
+  <title>嵌入式 UI 图形渲染术语速查：从像素到送显 | Hexo</title>
+  <meta name="description" content="嵌入式 UI 图形渲染术语速查：从像素到送显 适用读者：正在开发嵌入式图形界面（智能手表、工控屏等）、需要理解 UI 渲染链路与常见图形术语的开发者。本文按主题整理了嵌入式 UI 开发中最常遇到的术语，既可作为入门导读，也可作为日常速查表。  一、图形基础理解屏幕上的东西是怎么画出来的。    行话 英文 通俗解释    像素 Pixel 屏幕上的一个小点   分辨率 Resolution 屏幕横">
+<meta property="og:type" content="article">
+<meta property="og:title" content="嵌入式 UI 图形渲染术语速查：从像素到送显">
+<meta property="og:url" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/index.html">
+<meta property="og:site_name" content="个人博客">
+<meta property="og:description" content="嵌入式 UI 图形渲染术语速查：从像素到送显 适用读者：正在开发嵌入式图形界面（智能手表、工控屏等）、需要理解 UI 渲染链路与常见图形术语的开发者。本文按主题整理了嵌入式 UI 开发中最常遇到的术语，既可作为入门导读，也可作为日常速查表。  一、图形基础理解屏幕上的东西是怎么画出来的。    行话 英文 通俗解释    像素 Pixel 屏幕上的一个小点   分辨率 Resolution 屏幕横">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/antialiasing.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/corner-radius.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/fill-stroke.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/gradient.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/drop-shadow-glow.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/clip.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/alpha-blending.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/primitives.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/rasterization.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/compression.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/scaling.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/texture-atlas.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/double-buffering.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/tearing.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/scrollbar.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/scrim.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/z-order.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/widget-tree.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/padding-margin.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/alignment.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/grid-layout.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/hit-test.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/scrolling-motion.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/event-bubbling.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/font-metrics.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/font-raster-vector.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/overdraw.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/dirty-region.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/offscreen-rendering.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/frame-budget.svg">
+<meta property="og:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/rendering-pipeline.svg">
+<meta property="article:published_time" content="2026-12-27T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T07:56:46.296Z">
+<meta property="article:author" content="Napat">
+<meta property="article:tag" content="图形渲染">
+<meta property="article:tag" content="UI">
+<meta property="article:tag" content="嵌入式GUI">
+<meta property="article:tag" content="术语">
+<meta property="article:tag" content="帧缓冲">
+<meta property="article:tag" content="图片格式">
+<meta property="article:tag" content="触摸交互">
+<meta property="article:tag" content="字体">
+<meta property="article:tag" content="蒙版">
+<meta property="article:tag" content="遮罩">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/antialiasing.svg">
+  <!-- Canonical links -->
+  <link rel="canonical" href="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/index.html">
+  
+    <link rel="alternate" href="/atom.xml" title="个人博客" type="application/atom+xml">
+  
+  
+    <link rel="icon" href="/favicon.png" type="image/x-icon">
+  
+  
+<link rel="stylesheet" href="/css/style.css">
+
+  
+  
+  
+  
+<meta name="generator" content="Hexo 6.2.0"></head>
+
+
+<body class="main-center" itemscope itemtype="http://schema.org/WebPage">
+  <header class="header" itemscope itemtype="http://schema.org/WPHeader">
+  <div class="slimContent">
+    <div class="navbar-header">
+      
+      
+      <div class="profile-block text-center">
+        <a id="avatar" href="https://github.com/cofess" target="_blank">
+          <img class="img-circle img-rotate" src="/images/avatar.jpg" width="200" height="200">
+        </a>
+        <h2 id="name" class="hidden-xs hidden-sm">昵称</h2>
+        <h3 id="title" class="hidden-xs hidden-sm hidden-md">Web Developer &amp; Designer</h3>
+        <small id="location" class="text-muted hidden-xs hidden-sm"><i class="icon icon-map-marker"></i> Shenzhen, China</small>
+      </div>
+      
+      <div class="search" id="search-form-wrap">
+
+    <form class="search-form sidebar-form">
+        <div class="input-group">
+            <input type="text" class="search-form-input form-control" placeholder="搜索" />
+            <span class="input-group-btn">
+                <button type="submit" class="search-form-submit btn btn-flat" onclick="return false;"><i class="icon icon-search"></i></button>
+            </span>
+        </div>
+    </form>
+    <div class="ins-search">
+  <div class="ins-search-mask"></div>
+  <div class="ins-search-container">
+    <div class="ins-input-wrapper">
+      <input type="text" class="ins-search-input" placeholder="想要查找什么..." x-webkit-speech />
+      <button type="button" class="close ins-close ins-selectable" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">×</span></button>
+    </div>
+    <div class="ins-section-wrapper">
+      <div class="ins-section-container"></div>
+    </div>
+  </div>
+</div>
+
+
+</div>
+      <button class="navbar-toggle collapsed" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    </div>
+    <nav id="main-navbar" class="collapse navbar-collapse" itemscope itemtype="http://schema.org/SiteNavigationElement" role="navigation">
+      <ul class="nav navbar-nav main-nav ">
+        
+        
+        <li class="menu-item menu-item-home">
+          <a href="/">
+            
+            <i class="icon icon-home-fill"></i>
+            
+            <span class="menu-title">首页</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-archives">
+          <a href="/archives/">
+            
+            <i class="icon icon-archives-fill"></i>
+            
+            <span class="menu-title">归档</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-categories">
+          <a href="/categories/">
+            
+            <i class="icon icon-folder"></i>
+            
+            <span class="menu-title">分类</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-tags">
+          <a href="/tags/">
+            
+            <i class="icon icon-tags"></i>
+            
+            <span class="menu-title">标签</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-repository">
+          <a href="/repository/">
+            
+            <i class="icon icon-project"></i>
+            
+            <span class="menu-title">项目</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-books">
+          <a href="/books/">
+            
+            <i class="icon icon-book-fill"></i>
+            
+            <span class="menu-title">书单</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-links">
+          <a href="/links/">
+            
+            <i class="icon icon-friendship"></i>
+            
+            <span class="menu-title">友链</span>
+          </a>
+        </li>
+        
+        
+        <li class="menu-item menu-item-about">
+          <a href="/about/">
+            
+            <i class="icon icon-cup-fill"></i>
+            
+            <span class="menu-title">关于</span>
+          </a>
+        </li>
+        
+      </ul>
+      
+	
+    <ul class="social-links">
+    	
+        <li><a href="https://github.com/cofess" target="_blank" title="Github" data-toggle=tooltip data-placement=top><i class="icon icon-github"></i></a></li>
+        
+        <li><a href="http://weibo.com/cofess" target="_blank" title="Weibo" data-toggle=tooltip data-placement=top><i class="icon icon-weibo"></i></a></li>
+        
+        <li><a href="https://twitter.com/iwebued" target="_blank" title="Twitter" data-toggle=tooltip data-placement=top><i class="icon icon-twitter"></i></a></li>
+        
+        <li><a href="https://www.behance.net/cofess" target="_blank" title="Behance" data-toggle=tooltip data-placement=top><i class="icon icon-behance"></i></a></li>
+        
+        <li><a href="/atom.xml" target="_blank" title="Rss" data-toggle=tooltip data-placement=top><i class="icon icon-rss"></i></a></li>
+        
+    </ul>
+
+    </nav>
+  </div>
+</header>
+
+  
+    <aside class="sidebar" itemscope itemtype="http://schema.org/WPSideBar">
+  <div class="slimContent">
+    
+      <div class="widget">
+    <h3 class="widget-title">公告</h3>
+    <div class="widget-body">
+        <div id="board">
+            <div class="content">
+                <p>欢迎交流与分享经验!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">分类</h3>
+    <div class="widget-body">
+      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="/categories/C-C/">C/C++</a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Linux/">Linux</a><span class="category-list-count">15</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/Qt/">Qt</a><span class="category-list-count">10</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8C%BB%E5%AD%A6%E5%9F%BA%E7%A1%80/">医学基础</a><span class="category-list-count">2</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/">博客搭建</a><span class="category-list-count">4</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a><span class="category-list-count">21</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/">开发工具</a><span class="category-list-count">7</span></li><li class="category-list-item"><a class="category-list-link" href="/categories/%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/">网络通信</a><span class="category-list-count">5</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">标签</h3>
+    <div class="widget-body">
+      <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="/tags/AI%E6%B2%9F%E9%80%9A/" rel="tag">AI沟通</a><span class="tag-list-count">2</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ARM/" rel="tag">ARM</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/BLE/" rel="tag">BLE</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Cache/" rel="tag">Cache</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Cortex-M/" rel="tag">Cortex-M</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/C%E8%AF%AD%E8%A8%80/" rel="tag">C语言</a><span class="tag-list-count">6</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/DMA/" rel="tag">DMA</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/ESP32-TLS/" rel="tag">ESP32 TLS</a><span class="tag-list-count">8</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/FPU/" rel="tag">FPU</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Flash/" rel="tag">Flash</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/FreeRTOS/" rel="tag">FreeRTOS</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/GATT/" rel="tag">GATT</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Git/" rel="tag">Git</a><span class="tag-list-count">5</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/HardFault/" rel="tag">HardFault</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Hexo/" rel="tag">Hexo</a><span class="tag-list-count">3</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/" rel="tag">Linux应用开发</a><span class="tag-list-count">6</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Linux%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/" rel="tag">Linux驱动开发</a><span class="tag-list-count">9</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/MPU/" rel="tag">MPU</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/MQTT/" rel="tag">MQTT</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Markdown/" rel="tag">Markdown</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Modbus/" rel="tag">Modbus</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/NR-Micro-Shell/" rel="tag">NR Micro Shell</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/PID/" rel="tag">PID</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/Qt/" rel="tag">Qt</a><span class="tag-list-count">10</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/RS485/" rel="tag">RS485</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/RTOS/" rel="tag">RTOS</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/UI/" rel="tag">UI</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%AD%E6%96%AD/" rel="tag">中断</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1/" rel="tag">串口通信</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5/" rel="tag">事实核查</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" rel="tag">单片机</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93/" rel="tag">图形渲染</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%9B%BE%E7%89%87%E6%A0%BC%E5%BC%8F/" rel="tag">图片格式</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%AD%97%E4%BD%93/" rel="tag">字体</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%AE%9E%E6%97%B6%E7%B3%BB%E7%BB%9F/" rel="tag">实时系统</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B1%9E%E6%80%A7%E8%A1%A8/" rel="tag">属性表</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" rel="tag">嵌入式</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8FGUI/" rel="tag">嵌入式GUI</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F/" rel="tag">嵌入式系统</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%B8%A7%E7%BC%93%E5%86%B2/" rel="tag">帧缓冲</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/" rel="tag">底层原理</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E5%8D%81%E4%BA%8C%E5%AF%BC%E8%81%94-%E5%AF%BC%E8%81%94%E8%AE%A1%E7%AE%97/" rel="tag">心电图 ECG 十二导联 导联计算</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E8%82%A2%E4%BD%93%E5%AF%BC%E8%81%94/" rel="tag">心电图 ECG 肢体导联</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" rel="tag">性能优化</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%80%BB%E7%BA%BF/" rel="tag">总线</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/" rel="tag">提示词工程</a><span class="tag-list-count">2</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" rel="tag">数据结构</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%9C%AF%E8%AF%AD/" rel="tag">术语</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E6%B1%87%E7%BC%96/" rel="tag">汇编</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/" rel="tag">网络通信</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%92%99%E7%89%88/" rel="tag">蒙版</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%93%9D%E7%89%99/" rel="tag">蓝牙</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%A7%A6%E6%91%B8%E4%BA%A4%E4%BA%92/" rel="tag">触摸交互</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E8%B0%83%E8%AF%95/" rel="tag">调试</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E9%81%AE%E7%BD%A9/" rel="tag">遮罩</a><span class="tag-list-count">1</span></li><li class="tag-list-item"><a class="tag-list-link" href="/tags/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90/" rel="tag">需求分析</a><span class="tag-list-count">1</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">标签云</h3>
+    <div class="widget-body tagcloud">
+      <a href="/tags/AI%E6%B2%9F%E9%80%9A/" style="font-size: 13.14px;">AI沟通</a> <a href="/tags/ARM/" style="font-size: 13px;">ARM</a> <a href="/tags/BLE/" style="font-size: 13px;">BLE</a> <a href="/tags/Cache/" style="font-size: 13px;">Cache</a> <a href="/tags/Cortex-M/" style="font-size: 13px;">Cortex-M</a> <a href="/tags/C%E8%AF%AD%E8%A8%80/" style="font-size: 13.57px;">C语言</a> <a href="/tags/DMA/" style="font-size: 13px;">DMA</a> <a href="/tags/ESP32-TLS/" style="font-size: 13.71px;">ESP32 TLS</a> <a href="/tags/FPU/" style="font-size: 13px;">FPU</a> <a href="/tags/Flash/" style="font-size: 13px;">Flash</a> <a href="/tags/FreeRTOS/" style="font-size: 13px;">FreeRTOS</a> <a href="/tags/GATT/" style="font-size: 13px;">GATT</a> <a href="/tags/Git/" style="font-size: 13.43px;">Git</a> <a href="/tags/HardFault/" style="font-size: 13px;">HardFault</a> <a href="/tags/Hexo/" style="font-size: 13.29px;">Hexo</a> <a href="/tags/Linux%E5%BA%94%E7%94%A8%E5%BC%80%E5%8F%91/" style="font-size: 13.57px;">Linux应用开发</a> <a href="/tags/Linux%E9%A9%B1%E5%8A%A8%E5%BC%80%E5%8F%91/" style="font-size: 13.86px;">Linux驱动开发</a> <a href="/tags/MPU/" style="font-size: 13px;">MPU</a> <a href="/tags/MQTT/" style="font-size: 13px;">MQTT</a> <a href="/tags/Markdown/" style="font-size: 13px;">Markdown</a> <a href="/tags/Modbus/" style="font-size: 13px;">Modbus</a> <a href="/tags/NR-Micro-Shell/" style="font-size: 13px;">NR Micro Shell</a> <a href="/tags/PID/" style="font-size: 13px;">PID</a> <a href="/tags/Qt/" style="font-size: 14px;">Qt</a> <a href="/tags/RS485/" style="font-size: 13px;">RS485</a> <a href="/tags/RTOS/" style="font-size: 13px;">RTOS</a> <a href="/tags/UI/" style="font-size: 13px;">UI</a> <a href="/tags/%E4%B8%AD%E6%96%AD/" style="font-size: 13px;">中断</a> <a href="/tags/%E4%B8%B2%E5%8F%A3%E9%80%9A%E4%BF%A1/" style="font-size: 13px;">串口通信</a> <a href="/tags/%E4%BA%8B%E5%AE%9E%E6%A0%B8%E6%9F%A5/" style="font-size: 13px;">事实核查</a> <a href="/tags/%E5%8D%95%E7%89%87%E6%9C%BA/" style="font-size: 13px;">单片机</a> <a href="/tags/%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93/" style="font-size: 13px;">图形渲染</a> <a href="/tags/%E5%9B%BE%E7%89%87%E6%A0%BC%E5%BC%8F/" style="font-size: 13px;">图片格式</a> <a href="/tags/%E5%AD%97%E4%BD%93/" style="font-size: 13px;">字体</a> <a href="/tags/%E5%AE%9E%E6%97%B6%E7%B3%BB%E7%BB%9F/" style="font-size: 13px;">实时系统</a> <a href="/tags/%E5%B1%9E%E6%80%A7%E8%A1%A8/" style="font-size: 13px;">属性表</a> <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F/" style="font-size: 13px;">嵌入式</a> <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8FGUI/" style="font-size: 13px;">嵌入式GUI</a> <a href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F/" style="font-size: 13px;">嵌入式系统</a> <a href="/tags/%E5%B8%A7%E7%BC%93%E5%86%B2/" style="font-size: 13px;">帧缓冲</a> <a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/" style="font-size: 13px;">底层原理</a> <a href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E5%8D%81%E4%BA%8C%E5%AF%BC%E8%81%94-%E5%AF%BC%E8%81%94%E8%AE%A1%E7%AE%97/" style="font-size: 13px;">心电图 ECG 十二导联 导联计算</a> <a href="/tags/%E5%BF%83%E7%94%B5%E5%9B%BE-ECG-%E8%82%A2%E4%BD%93%E5%AF%BC%E8%81%94/" style="font-size: 13px;">心电图 ECG 肢体导联</a> <a href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" style="font-size: 13px;">性能优化</a> <a href="/tags/%E6%80%BB%E7%BA%BF/" style="font-size: 13px;">总线</a> <a href="/tags/%E6%8F%90%E7%A4%BA%E8%AF%8D%E5%B7%A5%E7%A8%8B/" style="font-size: 13.14px;">提示词工程</a> <a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/" style="font-size: 13px;">数据结构</a> <a href="/tags/%E6%9C%AF%E8%AF%AD/" style="font-size: 13px;">术语</a> <a href="/tags/%E6%B1%87%E7%BC%96/" style="font-size: 13px;">汇编</a> <a href="/tags/%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1/" style="font-size: 13px;">网络通信</a> <a href="/tags/%E8%92%99%E7%89%88/" style="font-size: 13px;">蒙版</a> <a href="/tags/%E8%93%9D%E7%89%99/" style="font-size: 13px;">蓝牙</a> <a href="/tags/%E8%A7%A6%E6%91%B8%E4%BA%A4%E4%BA%92/" style="font-size: 13px;">触摸交互</a> <a href="/tags/%E8%B0%83%E8%AF%95/" style="font-size: 13px;">调试</a> <a href="/tags/%E9%81%AE%E7%BD%A9/" style="font-size: 13px;">遮罩</a> <a href="/tags/%E9%9C%80%E6%B1%82%E5%88%86%E6%9E%90/" style="font-size: 13px;">需求分析</a>
+    </div>
+  </div>
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">归档</h3>
+    <div class="widget-body">
+      <ul class="archive-list"><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/12/">十二月 2026</a><span class="archive-list-count">8</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/09/">九月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/08/">八月 2026</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2026/07/">七月 2026</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/05/">五月 2025</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2025/03/">三月 2025</a><span class="archive-list-count">12</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2024/12/">十二月 2024</a><span class="archive-list-count">2</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/12/">十二月 2023</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/10/">十月 2023</a><span class="archive-list-count">1</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/09/">九月 2023</a><span class="archive-list-count">13</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2023/01/">一月 2023</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/12/">十二月 2022</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/11/">十一月 2022</a><span class="archive-list-count">3</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/10/">十月 2022</a><span class="archive-list-count">8</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/09/">九月 2022</a><span class="archive-list-count">5</span></li><li class="archive-list-item"><a class="archive-list-link" href="/archives/2022/08/">八月 2022</a><span class="archive-list-count">5</span></li></ul>
+    </div>
+  </div>
+
+
+    
+      
+  <div class="widget">
+    <h3 class="widget-title">最新文章</h3>
+    <div class="widget-body">
+      <ul class="recent-post-list list-unstyled no-thumbnail">
+        
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/" class="title">嵌入式 UI 图形渲染术语速查：从像素到送显</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-27T16:00:00.000Z" itemprop="datePublished">2026-12-28</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/15/BLE%20GATT%E5%B1%9E%E6%80%A7%E8%A1%A8%E6%95%99%E5%AD%A6/" class="title">BLE GATT 属性表教学：从 svcCustList[] 读懂服务、特征与描述符</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-14T16:00:00.000Z" itemprop="datePublished">2026-12-15</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/%E5%B5%8C%E5%85%A5%E5%BC%8F%E7%B3%BB%E7%BB%9F%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6%E5%AD%A6%E4%B9%A0%E6%89%8B%E5%86%8C/" class="title">嵌入式系统底层原理与运行机制学习手册</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T04:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/ARM%E6%B1%87%E7%BC%96%E6%8C%87%E4%BB%A4%E5%8F%82%E6%95%B0%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%A7%84%E5%88%99%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/" class="title">ARM汇编指令参数与使用规则速成讲义</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T03:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+          <li>
+            
+            <div class="item-inner">
+              <p class="item-category">
+                <a class="category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+              </p>
+              <p class="item-title">
+                <a href="/2026/12/07/HardFault%E7%8E%B0%E5%9C%BA%E5%88%86%E6%9E%90%E9%80%9F%E6%88%90%E8%AE%B2%E4%B9%89/" class="title">HardFault现场分析速成讲义</a>
+              </p>
+              <p class="item-date">
+                <time datetime="2026-12-07T02:00:00.000Z" itemprop="datePublished">2026-12-07</time>
+              </p>
+            </div>
+          </li>
+          
+      </ul>
+    </div>
+  </div>
+  
+
+    
+  </div>
+</aside>
+
+  
+  
+<main class="main" role="main">
+  <div class="content">
+  <article id="post-嵌入式UI图形渲染术语速查" class="article article-type-post" itemscope itemtype="http://schema.org/BlogPosting">
+    
+    <div class="article-header">
+      
+        
+  
+    <h1 class="article-title" itemprop="name">
+      嵌入式 UI 图形渲染术语速查：从像素到送显
+    </h1>
+  
+
+      
+      <div class="article-meta">
+        <span class="article-date">
+    <i class="icon icon-calendar-check"></i>
+	<a href="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/" class="article-date">
+	  <time datetime="2026-12-27T16:00:00.000Z" itemprop="datePublished">2026-12-28</time>
+	</a>
+</span>
+        
+  <span class="article-category">
+    <i class="icon icon-folder"></i>
+    <a class="article-category-link" href="/categories/%E5%B5%8C%E5%85%A5%E5%BC%8F%E5%BC%80%E5%8F%91/">嵌入式开发</a>
+  </span>
+
+        
+  <span class="article-tag">
+    <i class="icon icon-tags"></i>
+	<a class="article-tag-link-link" href="/tags/UI/" rel="tag">UI</a>, <a class="article-tag-link-link" href="/tags/%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93/" rel="tag">图形渲染</a>, <a class="article-tag-link-link" href="/tags/%E5%9B%BE%E7%89%87%E6%A0%BC%E5%BC%8F/" rel="tag">图片格式</a>, <a class="article-tag-link-link" href="/tags/%E5%AD%97%E4%BD%93/" rel="tag">字体</a>, <a class="article-tag-link-link" href="/tags/%E5%B5%8C%E5%85%A5%E5%BC%8FGUI/" rel="tag">嵌入式GUI</a>, <a class="article-tag-link-link" href="/tags/%E5%B8%A7%E7%BC%93%E5%86%B2/" rel="tag">帧缓冲</a>, <a class="article-tag-link-link" href="/tags/%E6%9C%AF%E8%AF%AD/" rel="tag">术语</a>, <a class="article-tag-link-link" href="/tags/%E8%92%99%E7%89%88/" rel="tag">蒙版</a>, <a class="article-tag-link-link" href="/tags/%E8%A7%A6%E6%91%B8%E4%BA%A4%E4%BA%92/" rel="tag">触摸交互</a>, <a class="article-tag-link-link" href="/tags/%E9%81%AE%E7%BD%A9/" rel="tag">遮罩</a>
+  </span>
+
+
+        
+
+        <span class="post-comment"><i class="icon icon-comment"></i> <a href="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/#comments" class="article-comment-link">评论</a></span>
+        
+      </div>
+    </div>
+    <div class="article-entry marked-body" itemprop="articleBody">
+      
+        <h1 id="嵌入式-UI-图形渲染术语速查：从像素到送显"><a href="#嵌入式-UI-图形渲染术语速查：从像素到送显" class="headerlink" title="嵌入式 UI 图形渲染术语速查：从像素到送显"></a>嵌入式 UI 图形渲染术语速查：从像素到送显</h1><blockquote>
+<p>适用读者：正在开发嵌入式图形界面（智能手表、工控屏等）、需要理解 UI 渲染链路与常见图形术语的开发者。<br>本文按主题整理了嵌入式 UI 开发中最常遇到的术语，既可作为入门导读，也可作为日常速查表。</p>
+</blockquote>
+<h2 id="一、图形基础"><a href="#一、图形基础" class="headerlink" title="一、图形基础"></a>一、图形基础</h2><p>理解屏幕上的东西是怎么画出来的。</p>
+<table>
+<thead>
+<tr>
+<th>行话</th>
+<th>英文</th>
+<th>通俗解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>像素</td>
+<td>Pixel</td>
+<td>屏幕上的一个小点</td>
+</tr>
+<tr>
+<td>分辨率</td>
+<td>Resolution</td>
+<td>屏幕横纵各有多少个像素</td>
+</tr>
+<tr>
+<td>色深</td>
+<td>Color Depth</td>
+<td>一个像素用多少位表示颜色</td>
+</tr>
+<tr>
+<td>透明度</td>
+<td>Alpha</td>
+<td>能透过当前图形看到多少背景</td>
+</tr>
+<tr>
+<td>混合</td>
+<td>Blending</td>
+<td>前景与背景的颜色如何合成</td>
+</tr>
+<tr>
+<td>抗锯齿</td>
+<td>Anti-Aliasing</td>
+<td>让曲线边缘更加平滑</td>
+</tr>
+<tr>
+<td>渐变</td>
+<td>Gradient</td>
+<td>一种颜色逐渐过渡到另一种颜色</td>
+</tr>
+<tr>
+<td>裁剪</td>
+<td>Clip</td>
+<td>限制允许绘制的区域</td>
+</tr>
+<tr>
+<td>光栅化</td>
+<td>Rasterization</td>
+<td>把几何图形转换成像素</td>
+</tr>
+<tr>
+<td>图元</td>
+<td>Primitive</td>
+<td>矩形、圆形、直线等基础图形</td>
+</tr>
+<tr>
+<td>纹理</td>
+<td>Texture</td>
+<td>GPU 绘制时使用的图像数据</td>
+</tr>
+<tr>
+<td>模糊</td>
+<td>Blur</td>
+<td>将相邻像素的颜色进行混合</td>
+</tr>
+<tr>
+<td>画布</td>
+<td>Canvas</td>
+<td>绘制发生的目标区域，所有绘制都落在它上面</td>
+</tr>
+<tr>
+<td>采样</td>
+<td>Sampling</td>
+<td>从图像中按规则取点，缩放时决定像素怎么取值</td>
+</tr>
+<tr>
+<td>变换</td>
+<td>Transform</td>
+<td>对图形做平移、旋转、缩放</td>
+</tr>
+<tr>
+<td>抖动</td>
+<td>Dithering</td>
+<td>用相邻像素模拟缺失的颜色，减少色带</td>
+</tr>
+<tr>
+<td>调色板</td>
+<td>Palette</td>
+<td>用索引代替颜色值，靠一张颜色查找表</td>
+</tr>
+<tr>
+<td>圆角半径</td>
+<td>Corner Radius</td>
+<td>控制矩形圆角的大小</td>
+</tr>
+<tr>
+<td>填充</td>
+<td>Fill</td>
+<td>图形内部填充的颜色</td>
+</tr>
+<tr>
+<td>描边</td>
+<td>Stroke</td>
+<td>图形边缘的线条</td>
+</tr>
+<tr>
+<td>内描边</td>
+<td>Inner Stroke</td>
+<td>向图形内部绘制的边框</td>
+</tr>
+<tr>
+<td>投影</td>
+<td>Drop Shadow</td>
+<td>控件外部的阴影</td>
+</tr>
+<tr>
+<td>外发光</td>
+<td>Outer Glow</td>
+<td>控件外缘向外扩散的光晕</td>
+</tr>
+<tr>
+<td>不透明度</td>
+<td>Opacity</td>
+<td>控件整体显示的浓淡程度</td>
+</tr>
+<tr>
+<td>像素覆盖率</td>
+<td>Pixel Coverage</td>
+<td>图形实际覆盖某个像素的比例，抗锯齿据此算边缘</td>
+</tr>
+<tr>
+<td>毛玻璃</td>
+<td>Frosted Glass</td>
+<td>半透明磨砂玻璃效果</td>
+</tr>
+<tr>
+<td>背景模糊</td>
+<td>Backdrop Blur</td>
+<td>对控件后面的画面做模糊</td>
+</tr>
+<tr>
+<td>胶囊形</td>
+<td>Pill</td>
+<td>两端呈半圆的圆角矩形</td>
+</tr>
+<tr>
+<td>色相&#x2F;饱和度&#x2F;亮度</td>
+<td>HSV</td>
+<td>用这三个量描述颜色的模型，调色更直观</td>
+</tr>
+<tr>
+<td>预乘 Alpha</td>
+<td>Premultiplied Alpha</td>
+<td>把 alpha 提前乘到 RGB 上，混合更快且边缘更准</td>
+</tr>
+</tbody></table>
+<p>抗锯齿的直观对比——左侧无 AA，边缘呈锯齿；右侧开启 AA，边缘像素按覆盖率平滑过渡：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/antialiasing.svg" alt="抗锯齿对比"></p>
+<p>圆角半径与胶囊形：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/corner-radius.svg" alt="圆角半径与胶囊形"></p>
+<p>填充、描边与内描边：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/fill-stroke.svg" alt="填充描边内描边"></p>
+<p>渐变——一种颜色逐渐过渡到另一种：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/gradient.svg" alt="渐变"></p>
+<p>投影与外发光：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/drop-shadow-glow.svg" alt="投影外发光"></p>
+<p>裁剪——超出边界的内容不显示：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/clip.svg" alt="裁剪"></p>
+<p>透明度混合——前景按 alpha 与背景合成：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/alpha-blending.svg" alt="透明度混合"></p>
+<p>基础图元——矩形、圆、直线：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/primitives.svg" alt="图元"></p>
+<p>光栅化——几何图形转成像素：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/rasterization.svg" alt="光栅化"></p>
+<p>例如之前的毛玻璃效果，就涉及采样、缩放、模糊和透明度混合。</p>
+<h2 id="二、颜色与图片格式"><a href="#二、颜色与图片格式" class="headerlink" title="二、颜色与图片格式"></a>二、颜色与图片格式</h2><p>这是嵌入式 UI 中与内存直接相关的部分。</p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>每像素占用</th>
+<th>特点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RGB565</td>
+<td>2 字节</td>
+<td>节省内存</td>
+</tr>
+<tr>
+<td>RGB888</td>
+<td>3 字节</td>
+<td>颜色丰富</td>
+</tr>
+<tr>
+<td>RGBA8888</td>
+<td>4 字节</td>
+<td>支持透明度</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>1 字节</td>
+<td>常用于字体和遮罩</td>
+</tr>
+<tr>
+<td>TSC6</td>
+<td>6 bit</td>
+<td>GPU 支持的压缩格式</td>
+</tr>
+<tr>
+<td>有损压缩</td>
+<td>Lossy Compression</td>
+<td>牺牲部分细节换更小体积，如 JPEG</td>
+</tr>
+<tr>
+<td>无损压缩</td>
+<td>Lossless Compression</td>
+<td>还原后与原图完全一致，如 PNG</td>
+</tr>
+<tr>
+<td>缩放</td>
+<td>Scaling</td>
+<td>改变图像尺寸，常见最近邻&#x2F;双线性&#x2F;双三次</td>
+</tr>
+<tr>
+<td>纹理图集</td>
+<td>Texture Atlas</td>
+<td>把多张小图拼成一张大图，一次加载、按区域取用</td>
+</tr>
+<tr>
+<td>屏幕密度</td>
+<td>DPI &#x2F; PPI</td>
+<td>每英寸像素数，决定 UI 是否需要按分辨率适配</td>
+</tr>
+</tbody></table>
+<p>有损与无损压缩的对比：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/compression.svg" alt="有损无损压缩"></p>
+<p>缩放采样——最近邻 vs 双线性：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/scaling.svg" alt="缩放采样"></p>
+<p>纹理图集——多张小图拼成一张大图：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/texture-atlas.svg" alt="纹理图集"></p>
+<p>以我们手表的 448 × 368 分辨率为例。</p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>一整屏占用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>RGBA8888</td>
+<td>644 KiB</td>
+</tr>
+<tr>
+<td>RGB565</td>
+<td>322 KiB</td>
+</tr>
+<tr>
+<td>TSC6</td>
+<td>120.75 KiB</td>
+</tr>
+</tbody></table>
+<p>这就是为什么嵌入式设备需要关注图片格式和压缩。</p>
+<h2 id="三、渲染与显示"><a href="#三、渲染与显示" class="headerlink" title="三、渲染与显示"></a>三、渲染与显示</h2><p>这部分与你熟悉的底层驱动最接近。</p>
+<table>
+<thead>
+<tr>
+<th>行话</th>
+<th>英文</th>
+<th>通俗解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>渲染</td>
+<td>Render</td>
+<td>把界面内容画出来</td>
+</tr>
+<tr>
+<td>帧</td>
+<td>Frame</td>
+<td>一幅完整的画面</td>
+</tr>
+<tr>
+<td>帧缓冲</td>
+<td>Framebuffer</td>
+<td>保存画面的内存</td>
+</tr>
+<tr>
+<td>双缓冲</td>
+<td>Double Buffering</td>
+<td>一块用于显示，另一块用于绘制</td>
+</tr>
+<tr>
+<td>刷新率</td>
+<td>Refresh Rate</td>
+<td>屏幕每秒刷新多少次</td>
+</tr>
+<tr>
+<td>帧率</td>
+<td>FPS</td>
+<td>每秒生成或显示多少帧画面</td>
+</tr>
+<tr>
+<td>垂直同步</td>
+<td>VSync</td>
+<td>协调画面更新与屏幕刷新时机</td>
+</tr>
+<tr>
+<td>撕裂</td>
+<td>Tearing</td>
+<td>同一屏出现两帧不同的内容</td>
+</tr>
+<tr>
+<td>掉帧</td>
+<td>Frame Drop</td>
+<td>画面没有按预期及时更新</td>
+</tr>
+<tr>
+<td>脏区</td>
+<td>Dirty Region</td>
+<td>需要重新绘制的区域</td>
+</tr>
+<tr>
+<td>命令列表</td>
+<td>Command List</td>
+<td>CPU 提交给 GPU 的绘制指令集合</td>
+</tr>
+<tr>
+<td>送显</td>
+<td>Display Transfer</td>
+<td>把画面数据传输给屏幕</td>
+</tr>
+<tr>
+<td>合成</td>
+<td>Compositing</td>
+<td>把多个图层&#x2F;图像合并成最终画面</td>
+</tr>
+<tr>
+<td>图层</td>
+<td>Layer</td>
+<td>独立绘制、可分别混合的一层画面</td>
+</tr>
+<tr>
+<td>绘制调用</td>
+<td>Draw Call</td>
+<td>一次提交给渲染器的绘制指令</td>
+</tr>
+<tr>
+<td>批处理</td>
+<td>Batching</td>
+<td>把多个小绘制合并成一次，减少开销</td>
+</tr>
+<tr>
+<td>帧时间</td>
+<td>Frame Time</td>
+<td>生成一帧实际耗时，与帧率互为倒数</td>
+</tr>
+<tr>
+<td>LTDC</td>
+<td>LCD-TFT Display Controller</td>
+<td>MCU 内把显存按时序刷到 LCD 的控制器</td>
+</tr>
+<tr>
+<td>DSI</td>
+<td>MIPI Display Serial Interface</td>
+<td>主机与显示屏之间的串行接口</td>
+</tr>
+<tr>
+<td>DMA2D</td>
+<td>Chrom-ART</td>
+<td>硬件完成图层混合、复制、格式转换、透明度混合</td>
+</tr>
+<tr>
+<td>着色器</td>
+<td>Shader</td>
+<td>在 GPU 上运行的小程序，负责计算像素颜色</td>
+</tr>
+</tbody></table>
+<p>典型的数据流程如下。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">应用业务数据</span><br><span class="line">      ↓</span><br><span class="line">UI 页面与控件</span><br><span class="line">      ↓</span><br><span class="line">CPU 组织绘制命令</span><br><span class="line">      ↓</span><br><span class="line">GPU 执行绘制</span><br><span class="line">      ↓</span><br><span class="line">Framebuffer</span><br><span class="line">      ↓</span><br><span class="line">显示控制器 / DMA</span><br><span class="line">      ↓</span><br><span class="line">屏幕</span><br></pre></td></tr></table></figure>
+
+<p>双缓冲——一块用于显示、另一块用于绘制，下一帧交换：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/double-buffering.svg" alt="双缓冲"></p>
+<p>撕裂——上下两半显示不同帧：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/tearing.svg" alt="撕裂"></p>
+<h2 id="四、页面与控件"><a href="#四、页面与控件" class="headerlink" title="四、页面与控件"></a>四、页面与控件</h2><p>这是 UI 软件架构的核心。</p>
+<table>
+<thead>
+<tr>
+<th>行话</th>
+<th>英文</th>
+<th>通俗解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>控件</td>
+<td>Widget</td>
+<td>按钮、文字、图片等界面元素</td>
+</tr>
+<tr>
+<td>容器</td>
+<td>Container</td>
+<td>装其他控件的控件</td>
+</tr>
+<tr>
+<td>窗口</td>
+<td>Window</td>
+<td>管理内容显示区域和交互</td>
+</tr>
+<tr>
+<td>视口</td>
+<td>Viewport</td>
+<td>窗口里实际可见内容的区域</td>
+</tr>
+<tr>
+<td>滚动</td>
+<td>Scroll</td>
+<td>内容在视口内移动以显示不同部分</td>
+</tr>
+<tr>
+<td>滚动条（滚动指示器）</td>
+<td>Scrollbar</td>
+<td>指示并可拖动滚动位置的控件</td>
+</tr>
+<tr>
+<td>轨道</td>
+<td>Track</td>
+<td>滚动条上供滑块滑动的长条</td>
+</tr>
+<tr>
+<td>滑块</td>
+<td>Thumb</td>
+<td>滚动条上可拖动的圆或块</td>
+</tr>
+<tr>
+<td>滚动偏移</td>
+<td>Scroll Offset</td>
+<td>内容相对视口滚动了多少距离</td>
+</tr>
+<tr>
+<td>滚动范围</td>
+<td>Scroll Range</td>
+<td>内容总长减去视口长度，即最大可滚动距离</td>
+</tr>
+<tr>
+<td>自动滚动</td>
+<td>Auto Scroll</td>
+<td>由程序触发的滚动，而非手指拖动</td>
+</tr>
+<tr>
+<td>控件树</td>
+<td>Widget Tree</td>
+<td>控件之间的父子关系</td>
+</tr>
+<tr>
+<td>布局</td>
+<td>Layout</td>
+<td>控件如何排列</td>
+</tr>
+<tr>
+<td>层级</td>
+<td>Z-order</td>
+<td>谁显示在谁上面</td>
+</tr>
+<tr>
+<td>遮罩（蒙版）</td>
+<td>Mask</td>
+<td>决定哪些区域显示、显示多少；两者是同一词的两种译法</td>
+</tr>
+<tr>
+<td>弹窗</td>
+<td>Popup</td>
+<td>覆盖在页面上的提示或操作界面</td>
+</tr>
+<tr>
+<td>模态</td>
+<td>Modal</td>
+<td>弹出后限制操作下层页面</td>
+</tr>
+<tr>
+<td>页面栈</td>
+<td>Page Stack</td>
+<td>管理页面跳转和返回</td>
+</tr>
+<tr>
+<td>失效</td>
+<td>Invalidate</td>
+<td>标记某个区域需要重绘</td>
+</tr>
+<tr>
+<td>焦点</td>
+<td>Focus</td>
+<td>当前接收输入的那个控件</td>
+</tr>
+<tr>
+<td>动画</td>
+<td>Animation</td>
+<td>让属性随时间平滑变化，如淡入、位移</td>
+</tr>
+<tr>
+<td>转场</td>
+<td>Transition</td>
+<td>页面切换时的过渡动画</td>
+</tr>
+<tr>
+<td>列表</td>
+<td>List</td>
+<td>一列纵向排列的条目</td>
+</tr>
+<tr>
+<td>列表项</td>
+<td>List Item</td>
+<td>列表里的每一行，如血氧、血压、睡眠</td>
+</tr>
+<tr>
+<td>前置图标</td>
+<td>Leading Icon</td>
+<td>每行左侧的彩色图标</td>
+</tr>
+<tr>
+<td>标签</td>
+<td>Label</td>
+<td>图标旁边的文字</td>
+</tr>
+<tr>
+<td>滚动容器</td>
+<td>Scroll View</td>
+<td>承载可滚动内容的控件</td>
+</tr>
+<tr>
+<td>网格布局</td>
+<td>Grid Layout</td>
+<td>把控件排成多行多列的布局</td>
+</tr>
+<tr>
+<td>二级菜单</td>
+<td>Submenu</td>
+<td>设置项下的子级菜单，如恢复出厂</td>
+</tr>
+<tr>
+<td>快捷设置面板</td>
+<td>Quick Settings Panel</td>
+<td>下拉展开的快捷开关面板</td>
+</tr>
+<tr>
+<td>磁贴</td>
+<td>Tile</td>
+<td>面板里 Wi-Fi、4G、电量这类独立控件</td>
+</tr>
+<tr>
+<td>轮播控件</td>
+<td>Carousel</td>
+<td>左右切换多个页面的控件</td>
+</tr>
+<tr>
+<td>分页指示器</td>
+<td>Page Indicator</td>
+<td>表示当前处于第几页的小圆点</td>
+</tr>
+<tr>
+<td>缩略图</td>
+<td>Thumbnail</td>
+<td>缩小后的预览图</td>
+</tr>
+<tr>
+<td>复选框</td>
+<td>Checkbox</td>
+<td>方形勾选开关</td>
+</tr>
+<tr>
+<td>环形仪表</td>
+<td>Radial Gauge</td>
+<td>圆弧形的仪表，如心率、步数</td>
+</tr>
+<tr>
+<td>波形图</td>
+<td>Waveform</td>
+<td>动态绘制的曲线，如心电波形</td>
+</tr>
+<tr>
+<td>浮层</td>
+<td>Overlay</td>
+<td>覆盖在原页面上方的界面</td>
+</tr>
+<tr>
+<td>轻提示</td>
+<td>Toast</td>
+<td>短暂出现后自动消失的提示</td>
+</tr>
+<tr>
+<td>横幅通知</td>
+<td>Banner</td>
+<td>页面顶部的通知条</td>
+</tr>
+<tr>
+<td>对话框</td>
+<td>Dialog</td>
+<td>需要用户选择或确认的提示框</td>
+</tr>
+<tr>
+<td>模态弹窗</td>
+<td>Modal Dialog</td>
+<td>必须处理后才能操作底层的弹窗</td>
+</tr>
+<tr>
+<td>遮罩层</td>
+<td>Scrim</td>
+<td>弹窗后面压暗背景的半透明层</td>
+</tr>
+<tr>
+<td>主按钮</td>
+<td>Primary Button</td>
+<td>界面里最主要的操作按钮</td>
+</tr>
+<tr>
+<td>次按钮</td>
+<td>Secondary Button</td>
+<td>次要操作按钮</td>
+</tr>
+<tr>
+<td>按压态</td>
+<td>Pressed State</td>
+<td>按下控件时的显示状态</td>
+</tr>
+<tr>
+<td>选中态</td>
+<td>Selected State</td>
+<td>当前被选中的高亮状态</td>
+</tr>
+<tr>
+<td>禁用态</td>
+<td>Disabled State</td>
+<td>不可操作时的置灰状态</td>
+</tr>
+<tr>
+<td>默认态</td>
+<td>Default State</td>
+<td>控件正常未操作时的状态</td>
+</tr>
+<tr>
+<td>内边距</td>
+<td>Padding</td>
+<td>控件内容与自身边界的间距</td>
+</tr>
+<tr>
+<td>外边距</td>
+<td>Margin</td>
+<td>控件与相邻控件或父级边界的间距</td>
+</tr>
+<tr>
+<td>对齐</td>
+<td>Alignment</td>
+<td>内容在容器内的对齐方式，如左对齐、居中</td>
+</tr>
+<tr>
+<td>状态栏</td>
+<td>Status Bar</td>
+<td>屏幕顶部的状态显示区，如电量、时间</td>
+</tr>
+<tr>
+<td>进度条</td>
+<td>Progress Bar</td>
+<td>表示任务完成进度的控件</td>
+</tr>
+<tr>
+<td>滑块控件</td>
+<td>Slider</td>
+<td>拖动调节数值的控件，如音量、亮度</td>
+</tr>
+<tr>
+<td>开关</td>
+<td>Switch</td>
+<td>在开与关之间切换的控件</td>
+</tr>
+<tr>
+<td>常显</td>
+<td>AOD &#x2F; Always-On Display</td>
+<td>熄屏时仍常亮显示时间等少量信息</td>
+</tr>
+<tr>
+<td>抬手亮屏</td>
+<td>Wake on Wrist Raise</td>
+<td>抬腕自动点亮屏幕</td>
+</tr>
+<tr>
+<td>屏幕方向</td>
+<td>Orientation</td>
+<td>内容横向还是纵向排布</td>
+</tr>
+</tbody></table>
+<p>例如我们的菜单页面，可以简化理解为：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">菜单页面 Screen</span><br><span class="line">│</span><br><span class="line">├── 滚动窗口 Window</span><br><span class="line">│   └── 内容容器 Container</span><br><span class="line">│       ├── 脉率按钮</span><br><span class="line">│       ├── 血氧按钮</span><br><span class="line">│       ├── 血压按钮</span><br><span class="line">│       ├── 睡眠按钮</span><br><span class="line">│       └── 设置按钮</span><br><span class="line">│</span><br><span class="line">└── 覆盖层 Overlay</span><br><span class="line">    ├── 滚动条</span><br><span class="line">    └── 敬请期待提示框</span><br></pre></td></tr></table></figure>
+
+<p>滚动条由轨道和滑块组成：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/scrollbar.svg" alt="滚动条结构"></p>
+<p>弹窗场景里的遮罩层与浮层：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/scrim.svg" alt="遮罩层与浮层"></p>
+<p>层级——z 越大越靠上，会盖住下面的控件：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/z-order.svg" alt="层级Z-order"></p>
+<p>控件树——控件之间的父子关系：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/widget-tree.svg" alt="控件树"></p>
+<p>内边距与外边距：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/padding-margin.svg" alt="内边距外边距"></p>
+<p>对齐——左对齐、居中、右对齐：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/alignment.svg" alt="对齐"></p>
+<p>网格布局——控件排成行列：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/grid-layout.svg" alt="网格布局"></p>
+<h2 id="五、触摸与交互"><a href="#五、触摸与交互" class="headerlink" title="五、触摸与交互"></a>五、触摸与交互</h2><table>
+<thead>
+<tr>
+<th>行话</th>
+<th>英文</th>
+<th>通俗解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>命中测试</td>
+<td>Hit Test</td>
+<td>判断手指点中了哪个控件</td>
+</tr>
+<tr>
+<td>热区</td>
+<td>Hit Area</td>
+<td>控件实际可以点击的范围</td>
+</tr>
+<tr>
+<td>按下</td>
+<td>Press</td>
+<td>手指按下</td>
+</tr>
+<tr>
+<td>释放</td>
+<td>Release</td>
+<td>手指松开</td>
+</tr>
+<tr>
+<td>拖动</td>
+<td>Drag</td>
+<td>手指带着内容移动</td>
+</tr>
+<tr>
+<td>滑动</td>
+<td>Swipe</td>
+<td>有方向的滑动操作</td>
+</tr>
+<tr>
+<td>手势识别</td>
+<td>Gesture Recognition</td>
+<td>判断用户想点击还是滑动</td>
+</tr>
+<tr>
+<td>惯性滚动</td>
+<td>Inertial Scrolling</td>
+<td>松手后继续滑动</td>
+</tr>
+<tr>
+<td>回弹</td>
+<td>Bounce</td>
+<td>滑到边界后弹回来</td>
+</tr>
+<tr>
+<td>吸附</td>
+<td>Snap</td>
+<td>滚动结束后自动对齐</td>
+</tr>
+<tr>
+<td>事件冒泡</td>
+<td>Event Bubbling</td>
+<td>事件向父控件传递</td>
+</tr>
+<tr>
+<td>防抖</td>
+<td>Debounce</td>
+<td>避免短时间重复触发</td>
+</tr>
+<tr>
+<td>长按</td>
+<td>Long Press</td>
+<td>按下并保持一段时间</td>
+</tr>
+<tr>
+<td>双击</td>
+<td>Double Tap</td>
+<td>短时间内连续两次点击</td>
+</tr>
+<tr>
+<td>多点触控</td>
+<td>Multi-touch</td>
+<td>同时跟踪多个触点，如双指缩放</td>
+</tr>
+<tr>
+<td>跟手</td>
+<td>Direct Manipulation</td>
+<td>手指移动多少，内容就跟着移动多少</td>
+</tr>
+<tr>
+<td>甩动</td>
+<td>Fling</td>
+<td>快速划动并松手</td>
+</tr>
+<tr>
+<td>居中吸附</td>
+<td>Center Snap</td>
+<td>松手后自动对齐到屏幕中心</td>
+</tr>
+<tr>
+<td>越界滚动</td>
+<td>Overscroll</td>
+<td>到边界后还能继续拉一点</td>
+</tr>
+<tr>
+<td>淡入</td>
+<td>Fade In</td>
+<td>从透明逐渐显示</td>
+</tr>
+<tr>
+<td>淡出</td>
+<td>Fade Out</td>
+<td>逐渐变透明</td>
+</tr>
+<tr>
+<td>缓动</td>
+<td>Easing</td>
+<td>控制动画速度变化快慢的规律</td>
+</tr>
+<tr>
+<td>触觉反馈</td>
+<td>Haptics</td>
+<td>通过振动给触摸操作以反馈</td>
+</tr>
+</tbody></table>
+<p>命中测试与热区——热区可以比视觉按钮大：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/hit-test.svg" alt="命中测试"></p>
+<p>惯性滚动、越界滚动与回弹：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/scrolling-motion.svg" alt="滚动动效"></p>
+<p>事件冒泡——从子控件向父控件传递：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/event-bubbling.svg" alt="事件冒泡"></p>
+<h2 id="六、字体与文字"><a href="#六、字体与文字" class="headerlink" title="六、字体与文字"></a>六、字体与文字</h2><p>之前我们遇到的文字不居中，就属于这部分。</p>
+<table>
+<thead>
+<tr>
+<th>行话</th>
+<th>英文</th>
+<th>通俗解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>字形</td>
+<td>Glyph</td>
+<td>一个字符实际画出来的形状</td>
+</tr>
+<tr>
+<td>字号</td>
+<td>Font Size</td>
+<td>字体的标称大小</td>
+</tr>
+<tr>
+<td>行高</td>
+<td>Line Height</td>
+<td>一行文字占用的高度</td>
+</tr>
+<tr>
+<td>基线</td>
+<td>Baseline</td>
+<td>文字排列时使用的参考线</td>
+</tr>
+<tr>
+<td>字重</td>
+<td>Font Weight</td>
+<td>字体粗细</td>
+</tr>
+<tr>
+<td>字距</td>
+<td>Letter Spacing</td>
+<td>字符之间的距离</td>
+</tr>
+<tr>
+<td>包围盒</td>
+<td>Bounding Box</td>
+<td>包住实际字形的矩形</td>
+</tr>
+<tr>
+<td>点阵字体</td>
+<td>Bitmap Font</td>
+<td>提前转换为像素的字体</td>
+</tr>
+<tr>
+<td>矢量字体</td>
+<td>Vector Font</td>
+<td>用数学轮廓描述的字体</td>
+</tr>
+<tr>
+<td>字符集</td>
+<td>Character Set</td>
+<td>一套字符的集合，如 ASCII、GBK</td>
+</tr>
+<tr>
+<td>编码</td>
+<td>Encoding</td>
+<td>字符在内存&#x2F;文件里的字节表示，如 UTF-8</td>
+</tr>
+<tr>
+<td>省略号</td>
+<td>Ellipsis</td>
+<td>文字超出宽度时用 … 截断</td>
+</tr>
+<tr>
+<td>自动换行</td>
+<td>Word Wrap</td>
+<td>文字到达边界后自动折到下一行</td>
+</tr>
+</tbody></table>
+<p>字体的基线、包围盒与行高：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/font-metrics.svg" alt="字体度量"></p>
+<p>点阵字体与矢量字体：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/font-raster-vector.svg" alt="点阵与矢量字体"></p>
+<p>文字所在的矩形居中，不一定意味着人眼看到的文字居中。这就是之前需要根据字形和基线进行位置修正的原因。</p>
+<h2 id="七、性能与资源优化"><a href="#七、性能与资源优化" class="headerlink" title="七、性能与资源优化"></a>七、性能与资源优化</h2><table>
+<thead>
+<tr>
+<th>行话</th>
+<th>英文</th>
+<th>通俗解释</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显存</td>
+<td>Video Memory</td>
+<td>存放图形数据的内存</td>
+</tr>
+<tr>
+<td>内存带宽</td>
+<td>Memory Bandwidth</td>
+<td>每秒能够读写多少数据</td>
+</tr>
+<tr>
+<td>过度绘制</td>
+<td>Overdraw</td>
+<td>同一个像素被重复绘制多次</td>
+</tr>
+<tr>
+<td>填充率</td>
+<td>Fill Rate</td>
+<td>GPU 每秒能处理多少像素</td>
+</tr>
+<tr>
+<td>局部刷新</td>
+<td>Partial Refresh</td>
+<td>只更新发生变化的区域</td>
+</tr>
+<tr>
+<td>离屏渲染</td>
+<td>Off-screen Rendering</td>
+<td>先画到另一块内存，再合成</td>
+</tr>
+<tr>
+<td>硬件加速</td>
+<td>Hardware Acceleration</td>
+<td>使用 GPU 等硬件完成绘制</td>
+</tr>
+<tr>
+<td>资源缓存</td>
+<td>Resource Cache</td>
+<td>保留已加载的图片、字体等</td>
+</tr>
+<tr>
+<td>帧预算</td>
+<td>Frame Budget</td>
+<td>每一帧允许消耗的时间</td>
+</tr>
+<tr>
+<td>渲染流水线</td>
+<td>Rendering Pipeline</td>
+<td>从绘制命令到最终显示的完整过程</td>
+</tr>
+<tr>
+<td>卡顿</td>
+<td>Jank</td>
+<td>帧率不稳定导致画面断续，常因某帧超预算</td>
+</tr>
+</tbody></table>
+<p>过度绘制——重叠区域的像素被覆盖多次：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/overdraw.svg" alt="过度绘制"></p>
+<p>脏区 &#x2F; 局部刷新——只重绘变化区域：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/dirty-region.svg" alt="脏区局部刷新"></p>
+<p>离屏渲染——先画到另一块内存再合成：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/offscreen-rendering.svg" alt="离屏渲染"></p>
+<p>例如目标帧率为 60 FPS，每帧预算就是：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">1000 ms ÷ 60 ≈ 16.67 ms</span><br></pre></td></tr></table></figure>
+
+<p>三帧耗时对比——超出 16.67 ms 预算的那一帧会卡顿：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/frame-budget.svg" alt="帧预算"></p>
+<p>渲染流水线——从绘制命令到最终显示：</p>
+<p><img src="/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/rendering-pipeline.svg" alt="渲染流水线"></p>
+<p>如果流水线不能持续以这个速度输出画面，就可能出现卡顿。</p>
+
+      
+    </div>
+    <div class="article-footer">
+      <blockquote class="mt-2x">
+  <ul class="post-copyright list-unstyled">
+    
+    <li class="post-copyright-link hidden-xs">
+      <strong>本文链接：</strong>
+      <a href="http://example.com/2026/12/28/%E5%B5%8C%E5%85%A5%E5%BC%8FUI%E5%9B%BE%E5%BD%A2%E6%B8%B2%E6%9F%93%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5/" title="嵌入式 UI 图形渲染术语速查：从像素到送显" target="_blank" rel="external">http://example.com/2026/12/28/嵌入式UI图形渲染术语速查/</a>
+    </li>
+    
+    <li class="post-copyright-license">
+      <strong>版权声明： </strong> 本博客所有文章除特别声明外，均采用 <a href="http://creativecommons.org/licenses/by/4.0/deed.zh" target="_blank" rel="external">CC BY 4.0 CN协议</a> 许可协议。转载请注明出处！
+    </li>
+  </ul>
+</blockquote>
+
+
+<div class="panel panel-default panel-badger">
+  <div class="panel-body">
+    <figure class="media">
+      <div class="media-left">
+        <a href="https://github.com/cofess" target="_blank" class="img-burn thumb-sm visible-lg">
+          <img src="/images/avatar.jpg" class="img-rounded w-full" alt="">
+        </a>
+      </div>
+      <div class="media-body">
+        <h3 class="media-heading"><a href="https://github.com/cofess" target="_blank"><span class="text-dark">昵称</span><small class="ml-1x">Web Developer &amp; Designer</small></a></h3>
+        <div>个人简介。</div>
+      </div>
+    </figure>
+  </div>
+</div>
+
+
+    </div>
+  </article>
+  
+    
+  <section id="comments">
+  	
+      <div id="vcomments"></div>
+    
+  </section>
+
+
+  
+</div>
+
+  <nav class="bar bar-footer clearfix" data-stick-bottom>
+  <div class="bar-inner">
+  
+  <ul class="pager pull-left">
+    
+    
+    <li class="next">
+      <a href="/2026/12/15/BLE%20GATT%E5%B1%9E%E6%80%A7%E8%A1%A8%E6%95%99%E5%AD%A6/" title="BLE GATT 属性表教学：从 svcCustList[] 读懂服务、特征与描述符"><span>下一篇&nbsp;&nbsp;</span><i class="icon icon-angle-right" aria-hidden="true"></i></a>
+    </li>
+    
+    
+  </ul>
+  
+  
+  <!-- Button trigger modal -->
+  <button type="button" class="btn btn-fancy btn-donate pop-onhover bg-gradient-warning" data-toggle="modal" data-target="#donateModal"><span>赏</span></button>
+  <!-- <div class="wave-icon wave-icon-danger btn-donate" data-toggle="modal" data-target="#donateModal">
+    <div class="wave-circle"><span class="icon"><i class="icon icon-bill"></i></span></div>
+  </div> -->
+  
+  
+  <div class="bar-right">
+    
+    <div class="share-component" data-sites="weibo,qq,wechat,facebook,twitter" data-mobile-sites="weibo,qq,qzone"></div>
+    
+  </div>
+  </div>
+</nav>
+  
+<!-- Modal -->
+<div class="modal modal-center modal-small modal-xs-full fade" id="donateModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content donate">
+      <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <div class="modal-body">
+        <div class="donate-box">
+          <div class="donate-head">
+            <p>感谢您的支持，我会继续努力的!</p>
+          </div>
+          <div class="tab-content">
+            <div role="tabpanel" class="tab-pane fade active in" id="alipay">
+              <div class="donate-payimg">
+                <img src="/images/donate/alipayimg.png" alt="扫码支持" title="扫一扫" />
+              </div>
+              <p class="text-muted mv">扫码打赏，你说多少就多少</p>
+              <p class="text-grey">打开支付宝扫一扫，即可进行扫码打赏哦</p>
+            </div>
+            <div role="tabpanel" class="tab-pane fade" id="wechatpay">
+              <div class="donate-payimg">
+                <img src="/images/donate/wechatpayimg.png" alt="扫码支持" title="扫一扫" />
+              </div>
+              <p class="text-muted mv">扫码打赏，你说多少就多少</p>
+              <p class="text-grey">打开微信扫一扫，即可进行扫码打赏哦</p>
+            </div>
+          </div>
+          <div class="donate-footer">
+            <ul class="nav nav-tabs nav-justified" role="tablist">
+              <li role="presentation" class="active">
+                <a href="#alipay" id="alipay-tab" role="tab" data-toggle="tab" aria-controls="alipay" aria-expanded="true"><i class="icon icon-alipay"></i> 支付宝</a>
+              </li>
+              <li role="presentation" class="">
+                <a href="#wechatpay" role="tab" id="wechatpay-tab" data-toggle="tab" aria-controls="wechatpay" aria-expanded="false"><i class="icon icon-wepay"></i> 微信支付</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+</main>
+
+  <footer class="footer" itemscope itemtype="http://schema.org/WPFooter">
+	
+	
+    <ul class="social-links">
+    	
+        <li><a href="https://github.com/cofess" target="_blank" title="Github" data-toggle=tooltip data-placement=top><i class="icon icon-github"></i></a></li>
+        
+        <li><a href="http://weibo.com/cofess" target="_blank" title="Weibo" data-toggle=tooltip data-placement=top><i class="icon icon-weibo"></i></a></li>
+        
+        <li><a href="https://twitter.com/iwebued" target="_blank" title="Twitter" data-toggle=tooltip data-placement=top><i class="icon icon-twitter"></i></a></li>
+        
+        <li><a href="https://www.behance.net/cofess" target="_blank" title="Behance" data-toggle=tooltip data-placement=top><i class="icon icon-behance"></i></a></li>
+        
+        <li><a href="/atom.xml" target="_blank" title="Rss" data-toggle=tooltip data-placement=top><i class="icon icon-rss"></i></a></li>
+        
+    </ul>
+
+    <div class="copyright">
+    	
+        <div class="publishby">
+        	Theme by <a href="https://github.com/cofess" target="_blank"> cofess </a>base on <a href="https://github.com/cofess/hexo-theme-pure" target="_blank">pure</a>.
+        </div>
+    </div>
+</footer>
+  <script src="//cdn.jsdelivr.net/npm/jquery@1.12.4/dist/jquery.min.js"></script>
+<script>
+window.jQuery || document.write('<script src="js/jquery.min.js"><\/script>')
+</script>
+
+<script src="/js/plugin.min.js"></script>
+
+
+<script src="/js/application.js"></script>
+
+
+    <script>
+(function (window) {
+    var INSIGHT_CONFIG = {
+        TRANSLATION: {
+            POSTS: '文章',
+            PAGES: '页面',
+            CATEGORIES: '分类',
+            TAGS: '标签',
+            UNTITLED: '(未命名)',
+        },
+        ROOT_URL: '/',
+        CONTENT_URL: '/content.json',
+    };
+    window.INSIGHT_CONFIG = INSIGHT_CONFIG;
+})(window);
+</script>
+
+<script src="/js/insight.js"></script>
+
+
+
+
+
+
+   
+
+
+
+
+   
+    
+  <script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
+  <script src="//cdn.jsdelivr.net/npm/valine"></script>
+  <script type="text/javascript">
+  var GUEST = ['nick', 'mail', 'link'];
+  var meta = 'nick,mail,link';
+  meta = meta.split(',').filter(function(item) {
+    return GUEST.indexOf(item) > -1;
+  });
+  new Valine({
+    el: '#vcomments',
+    verify: false,
+    notify: false,
+    appId: '',
+    appKey: '',
+    placeholder: 'Just go go',
+    avatar: 'mm',
+    meta: meta,
+    pageSize: '10' || 10,
+    visitor: false
+  });
+  </script>
+
+     
+
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <rect x="40" y="50" width="150" height="120" rx="14" fill="#DCF5E8" stroke="#34C759" stroke-width="2"/>
+  <text x="115" y="203" font-size="18" fill="#374151" text-anchor="middle">圆角半径小</text>
+  <text x="115" y="228" font-size="15" fill="#6B7280" text-anchor="middle">Corner Radius r=14</text>
+
+  <rect x="245" y="50" width="150" height="120" rx="48" fill="#DCF5E8" stroke="#34C759" stroke-width="2"/>
+  <text x="320" y="203" font-size="18" fill="#374151" text-anchor="middle">圆角半径大</text>
+  <text x="320" y="228" font-size="15" fill="#6B7280" text-anchor="middle">r=48</text>
+
+  <rect x="440" y="50" width="170" height="120" rx="60" fill="#34C759"/>
+  <text x="525" y="203" font-size="18" fill="#374151" text-anchor="middle">胶囊形 Pill</text>
+  <text x="525" y="228" font-size="15" fill="#6B7280" text-anchor="middle">rx=高度的一半</text>
+</svg>

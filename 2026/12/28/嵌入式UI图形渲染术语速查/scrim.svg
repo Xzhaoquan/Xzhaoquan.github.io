@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 底层页面 -->
+  <rect x="60" y="40" width="520" height="320" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="76" y="72" font-size="18" fill="#9CA3AF">底层页面</text>
+  <rect x="76" y="88" width="300" height="16" rx="6" fill="#F3F4F6"/>
+  <rect x="76" y="116" width="260" height="16" rx="6" fill="#F3F4F6"/>
+  <rect x="76" y="144" width="330" height="16" rx="6" fill="#F3F4F6"/>
+  <!-- 遮罩层 -->
+  <rect x="60" y="40" width="520" height="320" rx="16" fill="#111827" opacity="0.4"/>
+  <!-- 浮层弹窗 -->
+  <rect x="205" y="130" width="230" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect x="225" y="150" width="120" height="14" rx="6" fill="#D1D5DB"/>
+  <rect x="225" y="196" width="80" height="34" rx="17" fill="#34C759"/>
+  <rect x="325" y="196" width="90" height="34" rx="17" fill="#E5E7EB"/>
+  <!-- 标注 -->
+  <text x="205" y="118" font-size="18" fill="#374151" font-weight="600">浮层 Overlay（弹窗）</text>
+  <circle cx="470" cy="180" r="3.5" fill="#9CA3AF"/>
+  <line x1="470" y1="180" x2="540" y2="180" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="548" y="185" font-size="18" fill="#374151">遮罩层 Scrim</text>
+  <text x="225" y="252" font-size="15" fill="#374151">主按钮 Primary</text>
+  <text x="325" y="252" font-size="15" fill="#6B7280">次按钮 Secondary</text>
+</svg>

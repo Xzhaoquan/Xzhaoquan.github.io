@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 有损：块状伪影 -->
+  <text x="170" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">有损 Lossy</text>
+  <g fill="#34C759">
+    <rect x="100" y="80" width="40" height="40"/>
+    <rect x="140" y="80" width="40" height="40"/>
+    <rect x="180" y="80" width="40" height="40"/>
+    <rect x="80" y="120" width="40" height="40"/>
+    <rect x="120" y="120" width="40" height="40"/>
+    <rect x="160" y="120" width="40" height="40"/>
+    <rect x="200" y="120" width="40" height="40"/>
+    <rect x="80" y="160" width="40" height="40"/>
+    <rect x="120" y="160" width="40" height="40"/>
+    <rect x="160" y="160" width="40" height="40"/>
+    <rect x="200" y="160" width="40" height="40"/>
+    <rect x="100" y="200" width="40" height="40"/>
+    <rect x="140" y="200" width="40" height="40"/>
+    <rect x="180" y="200" width="40" height="40"/>
+  </g>
+  <text x="170" y="270" font-size="14" fill="#6B7280" text-anchor="middle">JPEG，放大有块状伪影</text>
+  <!-- 无损：平滑圆 -->
+  <text x="470" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">无损 Lossless</text>
+  <circle cx="470" cy="150" r="70" fill="#34C759"/>
+  <text x="470" y="270" font-size="14" fill="#6B7280" text-anchor="middle">PNG，边缘清晰</text>
+</svg>
