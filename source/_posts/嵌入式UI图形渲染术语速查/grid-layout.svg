@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <g fill="#DCF5E8" stroke="#34C759" stroke-width="1.5">
+    <rect x="80" y="60" width="150" height="60" rx="8"/>
+    <rect x="245" y="60" width="150" height="60" rx="8"/>
+    <rect x="410" y="60" width="150" height="60" rx="8"/>
+    <rect x="80" y="135" width="150" height="60" rx="8"/>
+    <rect x="245" y="135" width="150" height="60" rx="8"/>
+    <rect x="410" y="135" width="150" height="60" rx="8"/>
+  </g>
+  <text x="320" y="242" font-size="15" fill="#374151" text-anchor="middle">网格布局 Grid Layout：控件排成行与列</text>
+</svg>

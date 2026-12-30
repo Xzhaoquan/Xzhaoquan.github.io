@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 左对齐 -->
+  <rect x="60" y="50" width="160" height="120" rx="8" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="70" y="90" width="60" height="40" rx="6" fill="#34C759"/>
+  <text x="140" y="200" font-size="15" fill="#374151" text-anchor="middle">左对齐</text>
+  <!-- 居中 -->
+  <rect x="250" y="50" width="160" height="120" rx="8" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="300" y="90" width="60" height="40" rx="6" fill="#34C759"/>
+  <text x="330" y="200" font-size="15" fill="#374151" text-anchor="middle">居中</text>
+  <!-- 右对齐 -->
+  <rect x="440" y="50" width="160" height="120" rx="8" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="530" y="90" width="60" height="40" rx="6" fill="#34C759"/>
+  <text x="520" y="200" font-size="15" fill="#374151" text-anchor="middle">右对齐</text>
+  <text x="320" y="242" font-size="14" fill="#6B7280" text-anchor="middle">对齐 Alignment：内容在容器内的水平对齐方式</text>
+</svg>

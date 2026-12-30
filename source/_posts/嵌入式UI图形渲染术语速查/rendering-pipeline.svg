@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="rp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/></marker>
+  </defs>
+  <!-- 五个阶段 -->
+  <g>
+    <rect x="10" y="90" width="104" height="56" rx="8" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+    <text x="62" y="124" font-size="14" fill="#374151" text-anchor="middle">绘制命令</text>
+    <rect x="144" y="90" width="104" height="56" rx="8" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+    <text x="196" y="124" font-size="14" fill="#374151" text-anchor="middle">顶点处理</text>
+    <rect x="278" y="90" width="104" height="56" rx="8" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+    <text x="330" y="124" font-size="14" fill="#374151" text-anchor="middle">光栅化</text>
+    <rect x="412" y="90" width="104" height="56" rx="8" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+    <text x="464" y="124" font-size="14" fill="#374151" text-anchor="middle">像素处理</text>
+    <rect x="546" y="90" width="104" height="56" rx="8" fill="#34C759"/>
+    <text x="598" y="124" font-size="14" fill="#FFFFFF" text-anchor="middle">帧缓冲</text>
+  </g>
+  <!-- 箭头 -->
+  <path d="M114 118 H140" stroke="#6B7280" stroke-width="2" marker-end="url(#rp)"/>
+  <path d="M248 118 H274" stroke="#6B7280" stroke-width="2" marker-end="url(#rp)"/>
+  <path d="M382 118 H408" stroke="#6B7280" stroke-width="2" marker-end="url(#rp)"/>
+  <path d="M516 118 H542" stroke="#6B7280" stroke-width="2" marker-end="url(#rp)"/>
+  <text x="330" y="200" font-size="15" fill="#374151" text-anchor="middle">渲染流水线 Rendering Pipeline：从绘制命令到最终显示</text>
+</svg>
