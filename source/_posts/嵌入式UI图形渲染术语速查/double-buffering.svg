@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#34C759"/>
+    </marker>
+  </defs>
+  <!-- Buffer A 显示中 -->
+  <rect x="50" y="40" width="200" height="80" rx="10" fill="#DCF5E8" stroke="#34C759" stroke-width="2"/>
+  <text x="150" y="86" font-size="18" fill="#374151" text-anchor="middle" font-weight="600">Buffer A</text>
+  <text x="150" y="108" font-size="14" fill="#6B7280" text-anchor="middle">正在显示</text>
+  <!-- Buffer B 绘制中 -->
+  <rect x="50" y="180" width="200" height="80" rx="10" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="150" y="226" font-size="18" fill="#374151" text-anchor="middle" font-weight="600">Buffer B</text>
+  <text x="150" y="248" font-size="14" fill="#6B7280" text-anchor="middle">正在绘制</text>
+  <!-- 屏幕 -->
+  <rect x="430" y="40" width="150" height="220" rx="10" fill="#374151"/>
+  <text x="505" y="155" font-size="18" fill="#FFFFFF" text-anchor="middle">屏幕</text>
+  <!-- A 送显到屏幕 -->
+  <path d="M255 80 H422" stroke="#34C759" stroke-width="2" marker-end="url(#arrG)"/>
+  <text x="330" y="72" font-size="14" fill="#6B7280" text-anchor="middle">送显</text>
+  <!-- 交换 -->
+  <path d="M285 128 V172" stroke="#9CA3AF" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="295" y="158" font-size="14" fill="#6B7280">下一帧交换</text>
+  <!-- CPU 绘制到 B -->
+  <path d="M150 268 V260" stroke="#9CA3AF" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="60" y="288" font-size="14" fill="#6B7280">CPU / GPU 组织绘制命令</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 热区 -->
+  <rect x="140" y="70" width="300" height="160" rx="44" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- 视觉按钮 -->
+  <rect x="200" y="110" width="180" height="80" rx="40" fill="#34C759"/>
+  <text x="290" y="158" font-size="20" fill="#FFFFFF" text-anchor="middle">按钮</text>
+  <!-- 点击点（热区内、按钮外） -->
+  <circle cx="162" cy="150" r="10" fill="#FF9500"/>
+  <circle cx="162" cy="150" r="19" fill="none" stroke="#FF9500" stroke-width="2" opacity="0.5"/>
+  <!-- 标注 -->
+  <circle cx="290" cy="230" r="3" fill="#9CA3AF"/>
+  <line x1="290" y1="230" x2="290" y2="258" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="290" y="278" font-size="15" fill="#374151" text-anchor="middle">热区 Hit Area（实际可点击范围）</text>
+  <circle cx="290" cy="110" r="3" fill="#34C759"/>
+  <line x1="290" y1="110" x2="360" y2="60" stroke="#34C759" stroke-width="1.5"/>
+  <text x="368" y="56" font-size="15" fill="#374151">视觉按钮（比热区小）</text>
+  <text x="140" y="52" font-size="15" fill="#FF9500">点这里也能命中</text>
+</svg>

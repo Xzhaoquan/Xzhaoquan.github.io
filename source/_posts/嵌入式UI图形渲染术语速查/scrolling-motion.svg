@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <!-- 面板1 惯性滚动 -->
+  <text x="130" y="42" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">惯性滚动</text>
+  <rect x="40" y="60" width="180" height="170" fill="none" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="40" y="60" width="180" height="110" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+  <path d="M130 178 V212" stroke="#6B7280" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="130" y="238" font-size="14" fill="#6B7280" text-anchor="middle">松手后继续减速滚动</text>
+
+  <!-- 面板2 越界滚动 -->
+  <text x="330" y="42" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">越界滚动</text>
+  <rect x="240" y="60" width="180" height="170" fill="none" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="240" y="28" width="180" height="110" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+  <path d="M330 148 V116" stroke="#6B7280" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="330" y="238" font-size="14" fill="#6B7280" text-anchor="middle">拉到边界外还继续</text>
+
+  <!-- 面板3 回弹 -->
+  <text x="530" y="42" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">回弹</text>
+  <rect x="440" y="60" width="180" height="170" fill="none" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="440" y="60" width="180" height="110" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+  <path d="M530 178 V212" stroke="#6B7280" stroke-width="2" marker-end="url(#a2)"/>
+  <text x="530" y="238" font-size="14" fill="#6B7280" text-anchor="middle">自动弹回边界</text>
+</svg>

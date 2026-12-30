@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 行高上下界 -->
+  <line x1="50" y1="90" x2="270" y2="90" stroke="#D1D5DB" stroke-width="1.5"/>
+  <line x1="50" y1="250" x2="270" y2="250" stroke="#D1D5DB" stroke-width="1.5"/>
+  <!-- 基线 -->
+  <line x1="50" y1="200" x2="270" y2="200" stroke="#9CA3AF" stroke-width="2"/>
+  <!-- 包围盒 -->
+  <rect x="95" y="108" width="170" height="118" fill="none" stroke="#34C759" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <!-- 字形 Ag -->
+  <text x="125" y="200" font-size="120" fill="#374151" font-family="Georgia, 'Times New Roman', serif">Ag</text>
+  <!-- 标注 -->
+  <line x1="270" y1="90" x2="320" y2="92" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="328" y="97" font-size="16" fill="#374151">行高 Line Height（上界）</text>
+  <line x1="270" y1="200" x2="320" y2="200" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="328" y="205" font-size="16" fill="#374151">基线 Baseline</text>
+  <line x1="270" y1="250" x2="320" y2="248" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="328" y="255" font-size="16" fill="#374151">行高 Line Height（下界）</text>
+  <circle cx="265" cy="167" r="3" fill="#34C759"/>
+  <line x1="265" y1="167" x2="320" y2="150" stroke="#34C759" stroke-width="1.5"/>
+  <text x="328" y="155" font-size="16" fill="#34C759">包围盒 Bounding Box</text>
+</svg>

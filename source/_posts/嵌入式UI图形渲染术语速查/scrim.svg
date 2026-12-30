@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
   <!-- 底层页面 -->
   <rect x="60" y="40" width="520" height="320" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
   <text x="76" y="72" font-size="18" fill="#9CA3AF">底层页面</text>

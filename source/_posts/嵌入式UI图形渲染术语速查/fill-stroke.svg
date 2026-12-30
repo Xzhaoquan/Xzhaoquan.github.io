@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
   <circle cx="120" cy="90" r="56" fill="#34C759"/>
   <text x="120" y="195" font-size="18" fill="#374151" text-anchor="middle">填充 Fill</text>
   <text x="120" y="218" font-size="15" fill="#6B7280" text-anchor="middle">图形内部颜色</text>

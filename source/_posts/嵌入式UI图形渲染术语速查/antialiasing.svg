@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
   <text x="60" y="44" font-size="18" fill="#374151" font-weight="600">无抗锯齿（锯齿边缘）</text>
   <g fill="#374151">
     <rect x="40" y="160" width="40" height="40"/>
