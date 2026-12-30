@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 整个画面 -->
+  <rect x="80" y="50" width="480" height="200" rx="10" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <!-- 固定内容 -->
+  <rect x="110" y="80" width="160" height="16" rx="6" fill="#D1D5DB"/>
+  <rect x="110" y="110" width="120" height="16" rx="6" fill="#D1D5DB"/>
+  <rect x="110" y="140" width="200" height="16" rx="6" fill="#D1D5DB"/>
+  <rect x="420" y="80" width="100" height="16" rx="6" fill="#D1D5DB"/>
+  <rect x="420" y="110" width="120" height="16" rx="6" fill="#D1D5DB"/>
+  <!-- 脏区 -->
+  <rect x="300" y="70" width="90" height="60" rx="8" fill="#FFB340" opacity="0.45"/>
+  <rect x="300" y="70" width="90" height="60" rx="8" fill="none" stroke="#FF9500" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="345" cy="100" r="3" fill="#FF9500"/>
+  <line x1="345" y1="100" x2="420" y2="200" stroke="#FF9500" stroke-width="1.5"/>
+  <text x="428" y="196" font-size="15" fill="#374151">脏区（变化区域）</text>
+  <text x="320" y="285" font-size="15" fill="#374151" text-anchor="middle">局部刷新 / 脏区：只重绘发生变化的那块</text>
+</svg>

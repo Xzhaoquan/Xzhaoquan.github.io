@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#34C759"/>
+    </marker>
+  </defs>
+  <!-- 外层容器 -->
+  <rect x="60" y="60" width="340" height="220" rx="14" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="76" y="86" font-size="14" fill="#6B7280">外层容器</text>
+  <!-- 中间容器 -->
+  <rect x="108" y="100" width="250" height="150" rx="12" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+  <text x="124" y="124" font-size="14" fill="#374151">中间容器</text>
+  <!-- 内层按钮 -->
+  <rect x="168" y="140" width="130" height="60" rx="30" fill="#34C759"/>
+  <text x="233" y="176" font-size="16" fill="#FFFFFF" text-anchor="middle">按钮</text>
+  <!-- 点击点 -->
+  <circle cx="233" cy="170" r="7" fill="#FF9500"/>
+  <!-- 冒泡箭头 -->
+  <path d="M305 170 H455" stroke="#34C759" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="463" y="166" font-size="15" fill="#374151">冒泡</text>
+  <text x="463" y="188" font-size="14" fill="#6B7280">内 → 中 → 外</text>
+  <text x="233" y="312" font-size="15" fill="#374151" text-anchor="middle">事件冒泡：事件从子控件向父控件传递</text>
+</svg>

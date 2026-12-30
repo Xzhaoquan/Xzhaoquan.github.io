@@ -54,6 +54,8 @@ tags:
 | 毛玻璃 | Frosted Glass | 半透明磨砂玻璃效果 |
 | 背景模糊 | Backdrop Blur | 对控件后面的画面做模糊 |
 | 胶囊形 | Pill | 两端呈半圆的圆角矩形 |
+| 色相/饱和度/亮度 | HSV | 用这三个量描述颜色的模型，调色更直观 |
+| 预乘 Alpha | Premultiplied Alpha | 把 alpha 提前乘到 RGB 上，混合更快且边缘更准 |
 
 抗锯齿的直观对比——左侧无 AA，边缘呈锯齿；右侧开启 AA，边缘像素按覆盖率平滑过渡：
 
@@ -71,6 +73,18 @@ tags:
 
 ![渐变](嵌入式UI图形渲染术语速查/gradient.svg)
 
+投影与外发光：
+
+![投影外发光](嵌入式UI图形渲染术语速查/drop-shadow-glow.svg)
+
+裁剪——超出边界的内容不显示：
+
+![裁剪](嵌入式UI图形渲染术语速查/clip.svg)
+
+透明度混合——前景按 alpha 与背景合成：
+
+![透明度混合](嵌入式UI图形渲染术语速查/alpha-blending.svg)
+
 例如之前的毛玻璃效果，就涉及采样、缩放、模糊和透明度混合。
 
 ## 二、颜色与图片格式
@@ -87,6 +101,16 @@ tags:
 | 有损压缩 | Lossy Compression | 牺牲部分细节换更小体积，如 JPEG |
 | 无损压缩 | Lossless Compression | 还原后与原图完全一致，如 PNG |
 | 缩放 | Scaling | 改变图像尺寸，常见最近邻/双线性/双三次 |
+| 纹理图集 | Texture Atlas | 把多张小图拼成一张大图，一次加载、按区域取用 |
+| 屏幕密度 | DPI / PPI | 每英寸像素数，决定 UI 是否需要按分辨率适配 |
+
+有损与无损压缩的对比：
+
+![有损无损压缩](嵌入式UI图形渲染术语速查/compression.svg)
+
+缩放采样——最近邻 vs 双线性：
+
+![缩放采样](嵌入式UI图形渲染术语速查/scaling.svg)
 
 以我们手表的 448 × 368 分辨率为例。
 
@@ -124,6 +148,7 @@ tags:
 | LTDC | LCD-TFT Display Controller | MCU 内把显存按时序刷到 LCD 的控制器 |
 | DSI | MIPI Display Serial Interface | 主机与显示屏之间的串行接口 |
 | DMA2D | Chrom-ART | 硬件完成图层混合、复制、格式转换、透明度混合 |
+| 着色器 | Shader | 在 GPU 上运行的小程序，负责计算像素颜色 |
 
 典型的数据流程如下。
 
@@ -146,6 +171,10 @@ Framebuffer
 双缓冲——一块用于显示、另一块用于绘制，下一帧交换：
 
 ![双缓冲](嵌入式UI图形渲染术语速查/double-buffering.svg)
+
+撕裂——上下两半显示不同帧：
+
+![撕裂](嵌入式UI图形渲染术语速查/tearing.svg)
 
 ## 四、页面与控件
 
@@ -202,6 +231,13 @@ Framebuffer
 | 选中态 | Selected State | 当前被选中的高亮状态 |
 | 禁用态 | Disabled State | 不可操作时的置灰状态 |
 | 默认态 | Default State | 控件正常未操作时的状态 |
+| 内边距 | Padding | 控件内容与自身边界的间距 |
+| 外边距 | Margin | 控件与相邻控件或父级边界的间距 |
+| 对齐 | Alignment | 内容在容器内的对齐方式，如左对齐、居中 |
+| 状态栏 | Status Bar | 屏幕顶部的状态显示区，如电量、时间 |
+| 进度条 | Progress Bar | 表示任务完成进度的控件 |
+| 滑块控件 | Slider | 拖动调节数值的控件，如音量、亮度 |
+| 开关 | Switch | 在开与关之间切换的控件 |
 
 例如我们的菜单页面，可以简化理解为：
 
@@ -232,6 +268,10 @@ Framebuffer
 层级——z 越大越靠上，会盖住下面的控件：
 
 ![层级Z-order](嵌入式UI图形渲染术语速查/z-order.svg)
+
+控件树——控件之间的父子关系：
+
+![控件树](嵌入式UI图形渲染术语速查/widget-tree.svg)
 
 ## 五、触摸与交互
 
@@ -268,6 +308,10 @@ Framebuffer
 
 ![滚动动效](嵌入式UI图形渲染术语速查/scrolling-motion.svg)
 
+事件冒泡——从子控件向父控件传递：
+
+![事件冒泡](嵌入式UI图形渲染术语速查/event-bubbling.svg)
+
 ## 六、字体与文字
 
 之前我们遇到的文字不居中，就属于这部分。
@@ -285,10 +329,16 @@ Framebuffer
 | 矢量字体 | Vector Font | 用数学轮廓描述的字体 |
 | 字符集 | Character Set | 一套字符的集合，如 ASCII、GBK |
 | 编码 | Encoding | 字符在内存/文件里的字节表示，如 UTF-8 |
+| 省略号 | Ellipsis | 文字超出宽度时用 … 截断 |
+| 自动换行 | Word Wrap | 文字到达边界后自动折到下一行 |
 
 字体的基线、包围盒与行高：
 
 ![字体度量](嵌入式UI图形渲染术语速查/font-metrics.svg)
+
+点阵字体与矢量字体：
+
+![点阵与矢量字体](嵌入式UI图形渲染术语速查/font-raster-vector.svg)
 
 文字所在的矩形居中，不一定意味着人眼看到的文字居中。这就是之前需要根据字形和基线进行位置修正的原因。
 
@@ -311,6 +361,10 @@ Framebuffer
 过度绘制——重叠区域的像素被覆盖多次：
 
 ![过度绘制](嵌入式UI图形渲染术语速查/overdraw.svg)
+
+脏区 / 局部刷新——只重绘变化区域：
+
+![脏区局部刷新](嵌入式UI图形渲染术语速查/dirty-region.svg)
 
 例如目标帧率为 60 FPS，每帧预算就是：
 
