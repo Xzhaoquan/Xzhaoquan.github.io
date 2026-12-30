@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 可视区域 -->
+  <rect x="36" y="56" width="320" height="248" rx="14" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="36" y="44" font-size="20" fill="#374151" font-weight="600">可视区域 Viewport</text>
+  <!-- 列表项 -->
+  <circle cx="72" cy="96" r="14" fill="#FF6B6B"/>
+  <rect x="98" y="87" width="200" height="18" rx="6" fill="#D1D5DB"/>
+  <circle cx="72" cy="168" r="14" fill="#4ECDC4"/>
+  <rect x="98" y="159" width="180" height="18" rx="6" fill="#D1D5DB"/>
+  <circle cx="72" cy="240" r="14" fill="#F7B731"/>
+  <rect x="98" y="231" width="210" height="18" rx="6" fill="#D1D5DB"/>
+  <circle cx="72" cy="296" r="14" fill="#5B8DEF"/>
+  <rect x="98" y="287" width="160" height="18" rx="6" fill="#D1D5DB"/>
+  <!-- 滚动条 -->
+  <rect x="424" y="56" width="14" height="248" rx="7" fill="#E2F5E9"/>
+  <circle cx="431" cy="140" r="20" fill="#34C759" stroke="#FFFFFF" stroke-width="3"/>
+  <!-- 标注：轨道 -->
+  <circle cx="438" cy="220" r="3.5" fill="#9CA3AF"/>
+  <line x1="445" y1="220" x2="500" y2="220" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="508" y="225" font-size="18" fill="#374151">轨道 Track</text>
+  <!-- 标注：滑块 -->
+  <circle cx="452" cy="140" r="3.5" fill="#9CA3AF"/>
+  <line x1="458" y1="140" x2="500" y2="120" stroke="#9CA3AF" stroke-width="1.5"/>
+  <text x="508" y="125" font-size="18" fill="#374151">滑块 Thumb</text>
+</svg>

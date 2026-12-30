@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <circle cx="120" cy="90" r="56" fill="#34C759"/>
+  <text x="120" y="195" font-size="18" fill="#374151" text-anchor="middle">填充 Fill</text>
+  <text x="120" y="218" font-size="15" fill="#6B7280" text-anchor="middle">图形内部颜色</text>
+
+  <circle cx="340" cy="90" r="56" fill="none" stroke="#34C759" stroke-width="12"/>
+  <text x="340" y="195" font-size="18" fill="#374151" text-anchor="middle">描边 Stroke</text>
+  <text x="340" y="218" font-size="15" fill="#6B7280" text-anchor="middle">图形边缘的线条</text>
+
+  <circle cx="560" cy="90" r="56" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <circle cx="560" cy="90" r="44" fill="none" stroke="#34C759" stroke-width="10"/>
+  <text x="560" y="195" font-size="18" fill="#374151" text-anchor="middle">内描边 Inner Stroke</text>
+  <text x="560" y="218" font-size="15" fill="#6B7280" text-anchor="middle">边框向图形内部绘制</text>
+</svg>

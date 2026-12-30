@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <text x="60" y="44" font-size="18" fill="#374151" font-weight="600">无抗锯齿（锯齿边缘）</text>
+  <g fill="#374151">
+    <rect x="40" y="160" width="40" height="40"/>
+    <rect x="80" y="120" width="40" height="40"/>
+    <rect x="120" y="120" width="40" height="40"/>
+    <rect x="160" y="80" width="40" height="40"/>
+    <rect x="200" y="80" width="40" height="40"/>
+    <rect x="240" y="40" width="40" height="40"/>
+  </g>
+  <text x="60" y="290" font-size="15" fill="#6B7280">边缘是硬阶梯，放大后可见锯齿</text>
+
+  <text x="380" y="44" font-size="18" fill="#374151" font-weight="600">开启抗锯齿（边缘平滑）</text>
+  <line x1="380" y1="200" x2="600" y2="40" stroke="#34C759" stroke-width="56" opacity="0.25"/>
+  <line x1="380" y1="200" x2="600" y2="40" stroke="#34C759" stroke-width="40" stroke-linecap="round"/>
+  <text x="380" y="290" font-size="15" fill="#6B7280">边缘像素按覆盖率过渡，视觉上更平滑</text>
+</svg>

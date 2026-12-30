@@ -43,6 +43,29 @@ tags:
 | 变换 | Transform | 对图形做平移、旋转、缩放 |
 | 抖动 | Dithering | 用相邻像素模拟缺失的颜色，减少色带 |
 | 调色板 | Palette | 用索引代替颜色值，靠一张颜色查找表 |
+| 圆角半径 | Corner Radius | 控制矩形圆角的大小 |
+| 填充 | Fill | 图形内部填充的颜色 |
+| 描边 | Stroke | 图形边缘的线条 |
+| 内描边 | Inner Stroke | 向图形内部绘制的边框 |
+| 投影 | Drop Shadow | 控件外部的阴影 |
+| 外发光 | Outer Glow | 控件外缘向外扩散的光晕 |
+| 不透明度 | Opacity | 控件整体显示的浓淡程度 |
+| 像素覆盖率 | Pixel Coverage | 图形实际覆盖某个像素的比例，抗锯齿据此算边缘 |
+| 毛玻璃 | Frosted Glass | 半透明磨砂玻璃效果 |
+| 背景模糊 | Backdrop Blur | 对控件后面的画面做模糊 |
+| 胶囊形 | Pill | 两端呈半圆的圆角矩形 |
+
+抗锯齿的直观对比——左侧无 AA，边缘呈锯齿；右侧开启 AA，边缘像素按覆盖率平滑过渡：
+
+![抗锯齿对比](嵌入式UI图形渲染术语速查/antialiasing.svg)
+
+圆角半径与胶囊形：
+
+![圆角半径与胶囊形](嵌入式UI图形渲染术语速查/corner-radius.svg)
+
+填充、描边与内描边：
+
+![填充描边内描边](嵌入式UI图形渲染术语速查/fill-stroke.svg)
 
 例如之前的毛玻璃效果，就涉及采样、缩放、模糊和透明度混合。
 
@@ -125,6 +148,14 @@ Framebuffer
 | 控件 | Widget | 按钮、文字、图片等界面元素 |
 | 容器 | Container | 装其他控件的控件 |
 | 窗口 | Window | 管理内容显示区域和交互 |
+| 视口 | Viewport | 窗口里实际可见内容的区域 |
+| 滚动 | Scroll | 内容在视口内移动以显示不同部分 |
+| 滚动条（滚动指示器） | Scrollbar | 指示并可拖动滚动位置的控件 |
+| 轨道 | Track | 滚动条上供滑块滑动的长条 |
+| 滑块 | Thumb | 滚动条上可拖动的圆或块 |
+| 滚动偏移 | Scroll Offset | 内容相对视口滚动了多少距离 |
+| 滚动范围 | Scroll Range | 内容总长减去视口长度，即最大可滚动距离 |
+| 自动滚动 | Auto Scroll | 由程序触发的滚动，而非手指拖动 |
 | 控件树 | Widget Tree | 控件之间的父子关系 |
 | 布局 | Layout | 控件如何排列 |
 | 层级 | Z-order | 谁显示在谁上面 |
@@ -136,6 +167,33 @@ Framebuffer
 | 焦点 | Focus | 当前接收输入的那个控件 |
 | 动画 | Animation | 让属性随时间平滑变化，如淡入、位移 |
 | 转场 | Transition | 页面切换时的过渡动画 |
+| 列表 | List | 一列纵向排列的条目 |
+| 列表项 | List Item | 列表里的每一行，如血氧、血压、睡眠 |
+| 前置图标 | Leading Icon | 每行左侧的彩色图标 |
+| 标签 | Label | 图标旁边的文字 |
+| 滚动容器 | Scroll View | 承载可滚动内容的控件 |
+| 网格布局 | Grid Layout | 把控件排成多行多列的布局 |
+| 二级菜单 | Submenu | 设置项下的子级菜单，如恢复出厂 |
+| 快捷设置面板 | Quick Settings Panel | 下拉展开的快捷开关面板 |
+| 磁贴 | Tile | 面板里 Wi-Fi、4G、电量这类独立控件 |
+| 轮播控件 | Carousel | 左右切换多个页面的控件 |
+| 分页指示器 | Page Indicator | 表示当前处于第几页的小圆点 |
+| 缩略图 | Thumbnail | 缩小后的预览图 |
+| 复选框 | Checkbox | 方形勾选开关 |
+| 环形仪表 | Radial Gauge | 圆弧形的仪表，如心率、步数 |
+| 波形图 | Waveform | 动态绘制的曲线，如心电波形 |
+| 浮层 | Overlay | 覆盖在原页面上方的界面 |
+| 轻提示 | Toast | 短暂出现后自动消失的提示 |
+| 横幅通知 | Banner | 页面顶部的通知条 |
+| 对话框 | Dialog | 需要用户选择或确认的提示框 |
+| 模态弹窗 | Modal Dialog | 必须处理后才能操作底层的弹窗 |
+| 遮罩层 | Scrim | 弹窗后面压暗背景的半透明层 |
+| 主按钮 | Primary Button | 界面里最主要的操作按钮 |
+| 次按钮 | Secondary Button | 次要操作按钮 |
+| 按压态 | Pressed State | 按下控件时的显示状态 |
+| 选中态 | Selected State | 当前被选中的高亮状态 |
+| 禁用态 | Disabled State | 不可操作时的置灰状态 |
+| 默认态 | Default State | 控件正常未操作时的状态 |
 
 例如我们的菜单页面，可以简化理解为：
 
@@ -154,6 +212,14 @@ Framebuffer
     ├── 滚动条
     └── 敬请期待提示框
 ```
+
+滚动条由轨道和滑块组成：
+
+![滚动条结构](嵌入式UI图形渲染术语速查/scrollbar.svg)
+
+弹窗场景里的遮罩层与浮层：
+
+![遮罩层与浮层](嵌入式UI图形渲染术语速查/scrim.svg)
 
 ## 五、触摸与交互
 
@@ -174,6 +240,13 @@ Framebuffer
 | 长按 | Long Press | 按下并保持一段时间 |
 | 双击 | Double Tap | 短时间内连续两次点击 |
 | 多点触控 | Multi-touch | 同时跟踪多个触点，如双指缩放 |
+| 跟手 | Direct Manipulation | 手指移动多少，内容就跟着移动多少 |
+| 甩动 | Fling | 快速划动并松手 |
+| 居中吸附 | Center Snap | 松手后自动对齐到屏幕中心 |
+| 越界滚动 | Overscroll | 到边界后还能继续拉一点 |
+| 淡入 | Fade In | 从透明逐渐显示 |
+| 淡出 | Fade Out | 逐渐变透明 |
+| 缓动 | Easing | 控制动画速度变化快慢的规律 |
 
 ## 六、字体与文字
 
