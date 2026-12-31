@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 网格背景 -->
+  <g stroke="#E5E7EB" stroke-width="1">
+    <line x1="50" y1="60" x2="590" y2="60"/><line x1="50" y1="100" x2="590" y2="100"/>
+    <line x1="50" y1="140" x2="590" y2="140"/><line x1="50" y1="180" x2="590" y2="180"/><line x1="50" y1="220" x2="590" y2="220"/>
+    <line x1="140" y1="40" x2="140" y2="240"/><line x1="230" y1="40" x2="230" y2="240"/>
+    <line x1="320" y1="40" x2="320" y2="240"/><line x1="410" y1="40" x2="410" y2="240"/><line x1="500" y1="40" x2="500" y2="240"/>
+  </g>
+  <!-- 心电波形 -->
+  <polyline points="50,180 140,180 160,180 175,120 190,220 205,140 220,180 320,180 335,180 350,110 365,230 380,150 395,180 500,180 590,180" fill="none" stroke="#34C759" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="320" y="268" font-size="15" fill="#374151" text-anchor="middle">波形图 Waveform：动态绘制的曲线（如心电）</text>
+</svg>

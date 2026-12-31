@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 下拉面板 -->
+  <rect x="150" y="40" width="340" height="200" rx="16" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.5"/>
+  <!-- 磁贴网格 -->
+  <g>
+    <rect x="180" y="70" width="120" height="70" rx="12" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+    <text x="240" y="112" font-size="15" fill="#374151" text-anchor="middle">Wi-Fi</text>
+    <rect x="320" y="70" width="120" height="70" rx="12" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+    <text x="380" y="112" font-size="15" fill="#374151" text-anchor="middle">4G</text>
+    <rect x="180" y="155" width="120" height="70" rx="12" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+    <text x="240" y="197" font-size="15" fill="#374151" text-anchor="middle">电量</text>
+    <rect x="320" y="155" width="120" height="70" rx="12" fill="#DCF5E8" stroke="#34C759" stroke-width="1.5"/>
+    <text x="380" y="197" font-size="15" fill="#374151" text-anchor="middle">蓝牙</text>
+  </g>
+  <text x="320" y="272" font-size="15" fill="#374151" text-anchor="middle">快捷设置面板 + 磁贴：下拉面板里的独立开关控件</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="240" viewBox="0 0 640 240" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 有焦点 -->
+  <text x="160" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">有焦点</text>
+  <rect x="80" y="70" width="160" height="70" rx="12" fill="#DCF5E8" stroke="#34C759" stroke-width="3"/>
+  <rect x="80" y="70" width="160" height="70" rx="12" fill="none" stroke="#34C759" stroke-width="1.5" opacity="0.4" transform="scale(1.06) translate(-5,-4)"/>
+  <text x="160" y="112" font-size="16" fill="#374151" text-anchor="middle">按钮</text>
+  <!-- 无焦点 -->
+  <text x="470" y="46" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">无焦点</text>
+  <rect x="400" y="70" width="160" height="70" rx="12" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <text x="480" y="112" font-size="16" fill="#6B7280" text-anchor="middle">按钮</text>
+  <text x="320" y="190" font-size="15" fill="#374151" text-anchor="middle">焦点 Focus：当前接收输入的那个控件（高亮标识）</text>
+</svg>

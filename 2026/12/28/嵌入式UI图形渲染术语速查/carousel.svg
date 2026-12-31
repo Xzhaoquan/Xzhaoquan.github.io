@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="280" viewBox="0 0 640 280" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 左右两张卡 + 中间高亮卡 -->
+  <rect x="60" y="80" width="150" height="110" rx="12" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <rect x="245" y="60" width="180" height="130" rx="12" fill="#34C759"/>
+  <rect x="460" y="80" width="150" height="110" rx="12" fill="#F3F4F6" stroke="#D1D5DB" stroke-width="1.5"/>
+  <!-- 分页指示器 -->
+  <circle cx="285" cy="240" r="7" fill="#D1D5DB"/>
+  <circle cx="330" cy="240" r="7" fill="#34C759"/>
+  <circle cx="375" cy="240" r="7" fill="#D1D5DB"/>
+  <text x="335" y="272" font-size="14" fill="#6B7280" text-anchor="middle">分页指示器 Page Indicator</text>
+  <text x="335" y="40" font-size="16" fill="#374151" text-anchor="middle" font-weight="600">轮播控件 Carousel</text>
+</svg>

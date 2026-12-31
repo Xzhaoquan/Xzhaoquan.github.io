@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 屏幕刷新节拍 -->
+  <text x="70" y="40" font-size="14" fill="#6B7280">屏幕刷新（固定节拍）</text>
+  <g stroke="#9CA3AF" stroke-width="2">
+    <line x1="100" y1="60" x2="100" y2="240"/><line x1="200" y1="60" x2="200" y2="240"/>
+    <line x1="300" y1="60" x2="300" y2="240"/><line x1="400" y1="60" x2="400" y2="240"/>
+    <line x1="500" y1="60" x2="500" y2="240"/>
+  </g>
+  <g fill="#9CA3AF">
+    <circle cx="100" cy="60" r="5"/><circle cx="200" cy="60" r="5"/><circle cx="300" cy="60" r="5"/>
+    <circle cx="400" cy="60" r="5"/><circle cx="500" cy="60" r="5"/>
+  </g>
+  <!-- 帧渲染：与刷新对齐 -->
+  <text x="70" y="100" font-size="14" fill="#6B7280">帧渲染（VSync 对齐）</text>
+  <rect x="95" y="115" width="180" height="30" rx="6" fill="#34C759"/>
+  <rect x="295" y="115" width="180" height="30" rx="6" fill="#34C759"/>
+  <rect x="495" y="115" width="90" height="30" rx="6" fill="#34C759"/>
+  <!-- 无 VSync：帧与刷新错位 -->
+  <text x="70" y="180" font-size="14" fill="#6B7280">无 VSync（错位 → 撕裂）</text>
+  <rect x="60" y="195" width="180" height="30" rx="6" fill="#FF6B6B"/>
+  <rect x="160" y="195" width="180" height="30" rx="6" fill="#FF6B6B" opacity="0.5"/>
+  <rect x="260" y="195" width="180" height="30" rx="6" fill="#FF6B6B" opacity="0.5"/>
+  <text x="320" y="278" font-size="15" fill="#374151" text-anchor="middle">垂直同步 VSync：让画面更新与屏幕刷新时机对齐</text>
+</svg>

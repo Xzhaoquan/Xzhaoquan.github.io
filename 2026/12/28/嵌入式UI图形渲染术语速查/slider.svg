@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <!-- 轨道 -->
+  <rect x="80" y="95" width="480" height="10" rx="5" fill="#F3F4F6"/>
+  <!-- 已填充部分 -->
+  <rect x="80" y="95" width="220" height="10" rx="5" fill="#34C759"/>
+  <!-- 滑块 -->
+  <circle cx="300" cy="100" r="22" fill="#FFFFFF" stroke="#34C759" stroke-width="3"/>
+  <text x="300" y="55" font-size="16" fill="#374151" text-anchor="middle">可拖动滑块</text>
+  <text x="320" y="160" font-size="15" fill="#374151" text-anchor="middle">滑块控件 Slider：拖动调节数值（如音量、亮度）</text>
+</svg>
